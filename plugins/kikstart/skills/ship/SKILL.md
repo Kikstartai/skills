@@ -23,14 +23,14 @@ If `$ARGUMENTS` is empty and the conversation names no work, ask what to ship be
 
 3. **Split if the work has a hard internal dependency.** Give each dependent session a Gate that checks its base branch for the artefact it needs and stops in one line if absent, then spawn all of them at once. Never rely on the user clicking them in order.
 
-4. **Confirm.** Print each brief to the chat — its sections, the session title and the branch it will work from. Add a short **Open questions** list only where an answer would change the work, each carrying your recommendation so the user can confirm rather than compose. Then stop. Do not spawn in the same turn as the draft. On a correction, revise and re-print; never spawn a brief the user has not seen in its amended form.
+4. **Confirm.** Print each brief to the chat — its sections, the session title and the branch it will work from. Add a short **Open questions** list only where an answer would change the work, each carrying your recommendation so the user can confirm rather than compose. Settle them before spawning; the brief carries none. Then stop. Do not spawn in the same turn as the draft. On a correction, revise and re-print; never spawn a brief the user has not seen in its amended form.
 
 5. **Spawn each** on the user's yes, with `mcp__ccd_session__start_session` — `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true`, the Allowance's `model` and `effort`, the brief plus the harness plus the child lines from **Usage limits** as `prompt`, one or two plain sentences of goal as `background`. A model or effort above this session's is silently capped; raise them with `mcp__ccd_session_mgmt__set_session_model` and `mcp__ccd_session_mgmt__set_session_effort` right after the start, while the user is still there to approve it. Both apply from the child's next turn, so its first turn only runs setup and starts the loop. The prompt stands alone: no "as we discussed", no reference to this conversation. The title is imperative, under 60 characters, and names the dependency if there is one. The prompt's last task is to run the `deliver` skill over the brief, and the session is not done until it has finished.
 6. **Report** what each session covers, in a few lines — the decisions it carries and the gates it must pass — and that resumes need the app open and the machine awake, then stop. Do not restate the prompt.
 
 ## Brief
 
-Every section is required; an empty one means the work isn't ready to hand over.
+Every section is required; an empty one means the work isn't ready to hand over. Never ask the session for a "for you to decide" list or any other open items: it decides, builds, and reports its choices.
 
 | Section | Contents |
 | --- | --- |
@@ -40,17 +40,18 @@ Every section is required; an empty one means the work isn't ready to hand over.
 | **Current state** | What exists today, with file paths, told as "verify, don't trust". Includes what to reuse so the session doesn't build a second one. |
 | **Design — decided** | The decisions already made, with the reasoning compressed to the constraint that forced each. Ends with "implement it; do not redesign". |
 | **Definition of done** | A numbered list of requirements, each independently checkable and mapped to the evidence that will prove it: the test that covers it and/or the step to verify in the running app. |
+| **User journeys** | Three to six step-by-step scripts of real clicks and key presses, each with the expected result, such as "click the Title cell in row 1, type Hello, press Tab, type 5, press Enter → both values saved, the cursor on row 2". `deliver` turns each into a real-input browser test and drives it by hand. |
 | **Non-goals** | The adjacent work another session owns, named explicitly. |
 
 ## Default harness
 
 Use when CLAUDE.md and AGENTS.md point to no agent-session contract. Restate each section in the prompt, with the repo's real commands filled in.
 
-- **Loop.** Run the `deliver` skill over the brief: it implements as a self-paced loop, then runs wrapup, the tests, `/verify` and the build. End when it has finished, or when genuinely blocked on something only the user can supply: write the block down, commit, and stop. Minimise questions; the session has authority to make ordinary judgment calls and to commit. Done means nothing closable is left; an item still closable in development is work, not a caveat. The final message is `deliver`'s report, plus a **Found** heading (defects or decisions surfaced outside the brief, each with its file).
+- **Loop.** Run the `deliver` skill over the brief: it implements as a self-paced loop, then runs wrapup, the tests, `/verify` and the build. End when it has finished, or when genuinely blocked on something only the user can supply: write the block down, commit, and stop. Minimise questions; the session has authority to make ordinary judgment calls and to commit. Done means nothing closable is left; an item still closable in development is work, not a caveat. The final message is `deliver`'s report, with no heading added to it.
 - **Worktree setup.** A worktree checks out tracked files only: no `.env` files, no dependencies installed. Run the repo's worktree setup script if it has one; otherwise copy the env files the repo documents and install with the repo's package manager before anything else.
 - **Commit rules.** Commit on the worktree branch, never on the default branch, and never push. Single-line subjects. `git commit -m "…" -- <explicit file paths>`; never a directory or `.`, never `--no-verify`, never `--amend`. Commit per coherent milestone. Format only the files you touched; never a repo-wide format. Watch untracked files and `git mv` traps.
 - **Merging back.** Merge the default branch into the worktree branch early and often, and before any review pass, so reviews run against the tree that will merge. Prefer main's approach where both sides solved the same problem. The user fast-forwards the default branch afterwards.
-- **Docs.** Record deferred work in the feature's doc, in one outstanding list, if the repo keeps feature docs.
+- **Docs.** If the repo keeps feature docs, update the feature's doc with what was built and the choices made. Nothing is deferred: `deliver` closes every finding.
 
 ## Usage limits
 
