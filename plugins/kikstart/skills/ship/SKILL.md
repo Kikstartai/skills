@@ -28,7 +28,7 @@ If `$ARGUMENTS` is empty and the conversation names no work, ask what to ship be
 5. **Spawn each** on the user's yes, with `mcp__ccd_session__start_session` — `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: true`, the Allowance's `model` and `effort`, the brief plus the harness plus the child lines from **Usage limits** as `prompt`, one or two plain sentences of goal as `background`. A model or effort above this session's is silently capped; raise them with `mcp__ccd_session_mgmt__set_session_model` and `mcp__ccd_session_mgmt__set_session_effort` right after the start, while the user is still there to approve it. Both apply from the child's next turn, so its first turn only runs setup and starts the loop. The prompt stands alone: no "as we discussed", no reference to this conversation. The title is imperative, under 60 characters, and names the dependency if there is one. The prompt's last task is to run the `deliver` skill over the brief, and the session is not done until it has finished.
 6. **Report** what each session covers, in a few lines — the decisions it carries and the gates it must pass — and that resumes need the app open and the machine awake, then stop. Do not restate the prompt.
 7. **While it runs**, stay free to talk: the run does the work, and this session answers the user meanwhile. Never block on the run, poll it or wait for it.
-8. **When it reports**, check before relaying. Drive its main journeys yourself in the running app, with real clicks and key presses. A report with a failing journey, an open decision or a "noticed" issue is unfinished: send it back to the run with what failed, and do not relay it to the user as done.
+8. **When it reports**, check before relaying. Drive its main journeys yourself in the running app, with real clicks and key presses. Drive them at a narrow desktop width and at phone width too, and read every message they put on screen. A report with a failing journey, an open decision or a "noticed" issue is unfinished: send it back to the run with what failed, and do not relay it to the user as done. The same holds for anything you notice while driving, however small: send it back as required work with the test that will prove it, before you relay. Your message to the user never carries a "things I saw" list.
 
 ## Brief
 
@@ -41,9 +41,17 @@ Every section is required; an empty one means the work isn't ready to hand over.
 | **Read first** | The skills to load, chosen by what the work touches, not by habit. The docs to read. |
 | **Current state** | What exists today, with file paths, told as "verify, don't trust". Includes what to reuse so the session doesn't build a second one. |
 | **Design — decided** | The decisions already made, with the reasoning compressed to the constraint that forced each. Ends with "implement it; do not redesign". |
-| **Definition of done** | A numbered list of requirements, each independently checkable and mapped to the evidence that will prove it: the test that covers it and/or the step to verify in the running app. |
+| **Definition of done** | A numbered list of requirements, each independently checkable and mapped to the evidence that will prove it: the test that covers it and/or the step to verify in the running app. A brief that touches UI always carries the standing requirements below. |
 | **User journeys** | Three to six step-by-step scripts of real clicks and key presses, each with the expected result, such as "click the Title cell in row 1, type Hello, press Tab, type 5, press Enter → both values saved, the cursor on row 2". `deliver` turns each into a real-input browser test and drives it by hand. |
-| **Non-goals** | The adjacent work another session owns, named explicitly. |
+| **Non-goals** | The adjacent work another session owns, named explicitly. A non-goal names work, never a quality bar: nothing here may excuse rough edges in what is built, so never write "beyond a first version" or "polish later". |
+
+### Standing requirements for UI work
+
+Add these to the Definition of done of every brief that touches UI, each with its evidence, unless the user rules one out:
+
+1. Every sentence that carries a count agrees with it, in the singular and the plural. Evidence: a unit test for one and for many.
+2. Nothing is clipped, cut mid-word or overlapping at the widths the app supports. Name the widths in the brief: the browser suite's own, a narrow desktop width (about 800 px) and phone width. Evidence: a browser test at each width.
+3. Every new control and message is reachable and read correctly by keyboard and screen reader. Evidence: the tests that cover it.
 
 ## Default harness
 
