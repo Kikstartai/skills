@@ -18,7 +18,7 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. Manual only. |
 | Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. Manual only. |
 | Skill | `review-doc` | Checks one doc against the code it describes and rewrites it shorter and current, in one commit. |
-| Skill | `review-feature` | Walks a feature's old and new code one step at a time. |
+| Skill | `walkthrough` | Walks through how a feature works, one step at a time; `--diff` also compares the old code with the new. |
 | Skill | `gist` | Three-part summary: today, what changes, what you'd notice. |
 | Skill | `greenfield` | Recommends a design as if nothing were built yet. |
 | Skill | `system-design` | Designs a system from a one-line prompt and renders it as one HTML architecture page. |
