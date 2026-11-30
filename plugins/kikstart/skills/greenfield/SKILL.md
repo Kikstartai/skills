@@ -12,7 +12,7 @@ Read what exists first — you are recommending a target, not guessing at one. T
 
 - **Churn is not a constraint.** Rewrites, renames, deleted modules, moved folders, changed public surfaces, a different data shape — all in scope. Never weigh "how much would this touch", "this is a big refactor", or "we could do it incrementally" into the recommendation.
 - **Existing structure carries no authority.** A shape that only exists because it was built that way is not an argument. Sunk cost, familiarity and "the rest of the repo does it" do not survive this question.
-- **Real constraints still bind**: the framework, the runtime, the tenancy or deployment model, the vendors, the data actually stored, and anything in the repo's CLAUDE.md or AGENTS.md that is a decision rather than an accident. Say which of those you treated as fixed if it is not obvious.
+- **Only the requirements bind**: what the users and the application need, and the target scale. Everything else is open: the framework, the runtime, the vendors, the package layout and every rule in CLAUDE.md or AGENTS.md. Name each existing rule the target breaks, and why.
 - **Size it for the target scale.** If the repo's CLAUDE.md or AGENTS.md names one, use it; otherwise state the scale you assumed. Name what in the target grows with load and its cost there, in time and in money; a target that does not hold at that scale is not the recommendation.
 - **Take a position.** One recommendation, not a menu. Where a genuine fork exists, name both in one line each and pick one.
 
