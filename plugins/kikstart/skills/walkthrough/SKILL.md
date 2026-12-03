@@ -15,7 +15,7 @@ Rules:
 
 Process:
 1. Find the code that implements the feature by reading the current files; `git log` helps locate them. If the feature is ambiguous or matches nothing, ask one question.
-2. List the steps in order (3–8 max), one line each, so I can see the route.
+2. List the steps in order (3–8 max), one line each, so I can see the order.
 3. Present Step 1 only, in this shape:
 
 ### Step N: <title>
