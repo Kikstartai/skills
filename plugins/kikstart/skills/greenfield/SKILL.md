@@ -21,13 +21,16 @@ Read what exists first — you are recommending a target, not guessing at one. T
 
 One change per item, largest gain first, at most five, each accepted or rejected on its own:
 
-**1. Change X to Y, so Z.** _(users notice / cleanup)_
-Then at most two short lines: what it is today, in the names the code uses (the function, the prop, the package), and the existing rule it breaks if any, with why that rule no longer holds.
+**1. Do X, so Z.** _(users notice / cleanup)_
+**Today:** one plain sentence on what goes wrong or is written twice, with one concrete example.
+**Before / after:** one line each.
 
-- The bold line is one sentence and one change. Two concerns are two items, never one.
-- Concrete: name the real thing. Never "the data path", "the seams", "the layer".
-- Mark each item **users notice** or **cleanup**. A cleanup says what it removes.
-- If the application's own code changes, show its call before and after, one line each; otherwise say "no change for the application".
+- The bold line says what to build, delete or move, in words a newcomer to the repo understands. One sentence, one change; two concerns are two items.
+- Plain words first. A code name goes in brackets after the plain words, never in their place. Never a coined term ("a condition tree", "the seams", "the layer") without saying in the same sentence what it concretely is.
+- The example is a real case from the code: a filter, a screen, a call, not a category.
+- Before / after shows the application's call when it changes. Otherwise it shows what a user sees or what a maintainer writes, so every item has one.
+- Mark each item **users notice** or **cleanup**. A cleanup says what it removes. Name the existing rule it breaks, if any, and why that rule no longer holds.
+- Test each item: could someone who has never opened the code say back what will be done? If not, rewrite it.
 - Close with one line: what the target does at the target scale, or "no change at scale".
 
 Nothing else: no heading, no preamble, no migration plan, no sequencing, no effort estimate, no file-by-file inventory, no closing offer to implement it.
