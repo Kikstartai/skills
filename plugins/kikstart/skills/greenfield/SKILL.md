@@ -22,7 +22,7 @@ Read what exists first — you are recommending a target, not guessing at one. T
 
 An item qualifies only if its problem is one of these: users see something wrong or missing; two parts of the code can give different answers; it does not hold at the target scale; or the person maintaining it has to make the same change in more than one place. Tidiness, naming and taste alone do not qualify.
 
-At most three items. If nothing clears the bar, the answer is one sentence: "Nothing worth changing: the current design is the greenfield design." That is a normal answer, not a failure.
+List every item that clears the bar and none that does not; the bar sets the length, not a count. If nothing clears it, the answer is one sentence: "Nothing worth changing: the current design is the greenfield design." That is a normal answer, not a failure.
 
 ## Answer
 
