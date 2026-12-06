@@ -33,6 +33,8 @@ Before writing anything, list for yourself, from the code:
 
 Judge every line of these lists. An item missed because it was never looked at is a failed answer.
 
+Then look across the problems for a shared cause. When several share one (the same kind of decision made apart in several parts, the same work done in the wrong part), the item is that cause, and the fix is the one structural change that removes them all; name the problems it removes in the problem sentence. Never list a shared cause's symptoms as separate items.
+
 ## How to judge
 
 - **Churn is not a constraint.** Rewrites, renames, deleted modules, moved folders, changed public surfaces — all in scope. Never weigh how much a change would touch.
