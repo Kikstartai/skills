@@ -54,18 +54,27 @@ Then look across the problems for a shared cause. When several share one (the sa
 
 An item qualifies only if the current architecture causes real harm: a security or cost exposure, one user action that makes a request per row, group or item (N+1) instead of a fixed few, a result that can differ depending on which part answers, a limit that breaks at the target scale, or a departure from the standard architecture with no written reason. List every item that qualifies and none that does not.
 
+Then score each qualifying item by what goes wrong if it is left alone, and list only items scoring 20 or more:
+
+- **100, architecture:** a responsibility sits in the wrong part, and fixing it moves it to another part.
+- **50, issue:** visible harm today: users get wrong or different results, a security or cost exposure, a request count that grows, or a limit that breaks at the target scale.
+- **20, latent:** the same rule in two places that still agree, or a fixed amount of wasted work.
+- **10, polish.**
+
+Score the harm as it is now, not as it could become. Items under 20 are left out of the answer entirely.
+
 Once an architecture is sound, the usual answer is: "Nothing worth changing: the current architecture is the greenfield architecture." That is a normal answer, not a failure.
 
 ## Answer
 
 Each item is exactly this, and nothing else:
 
-1. **Problem:** one or two plain sentences: what the architecture gets wrong today, and who it hurts.
+1. **Problem (score):** one or two plain sentences: what the architecture gets wrong today, and who it hurts.
 
    **Fix:** one or two plain sentences: what the parts, boundaries or data flow become, the standard it follows and where that is documented.
 
 - Plain words a newcomer understands. No code names, file paths or coined terms.
 - One problem per item; two concerns are two items.
-- Largest harm first.
+- Highest score first.
 
 Nothing else: no heading, no preamble, no scale line, no migration plan, no effort estimate, no closing offer to implement it.
