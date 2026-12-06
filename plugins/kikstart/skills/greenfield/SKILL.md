@@ -44,7 +44,7 @@ Then look across the problems for a shared cause. When several share one (the sa
 - **Size it for the target scale** the repo's CLAUDE.md or AGENTS.md names, or state the scale you assumed. An architecture that does not hold there is a problem.
 - **Check every claim** in the code before writing it. One you cannot confirm is left out.
 
-An item qualifies only if the current architecture causes real harm: a security or cost exposure, a result that can differ depending on which part answers, a limit that breaks at the target scale, or a departure from the standard architecture with no written reason. List every item that qualifies and none that does not.
+An item qualifies only if the current architecture causes real harm: a security or cost exposure, one user action that makes a request per row, group or item (N+1) instead of a fixed few, a result that can differ depending on which part answers, a limit that breaks at the target scale, or a departure from the standard architecture with no written reason. List every item that qualifies and none that does not.
 
 Once an architecture is sound, the usual answer is: "Nothing worth changing: the current architecture is the greenfield architecture." That is a normal answer, not a failure.
 
