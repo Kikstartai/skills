@@ -23,9 +23,17 @@ The test is the cause. Two parts that can give different answers because each ma
 
 Out of scope, however real: bugs, wrong results in one feature, stale docs, missing features, naming, tidiness and test gaps. Those belong to a code review (`review-arch`, `code-review`). Leave them out entirely; do not list them under another heading.
 
+## What is reviewed
+
+First name the product: what the repo ships or runs for its users. Review that and only that. Examples, demos, fixtures, scripts and tooling that only exercise the product are out, unless the subject names them; leave their problems out entirely. If the repo's CLAUDE.md or AGENTS.md sets the scope of a review, use it.
+
+## Read every part
+
+Split the product into its parts (each package, service or top-level module), then have each part read in full: every source file, not a sample. Where you can start subagents, give each part its own reader with the same brief (the three lists below, for its part only, each claim with its file and line, and the list of files it read), and run them in parallel. Where you cannot, read the parts one at a time yourself. A part nobody read, or a reader whose file list leaves out source files, is not reviewed: read the missing files before answering.
+
 ## Survey before judging
 
-Before writing anything, list for yourself, from the code:
+Then merge the parts' lists, and look across them: a decision two parts both make, or work one part does that another should, only shows up there. List, from the code:
 
 - every decision the system makes (what a filter means, what is allowed, what order results come in, what a limit is) and each part that makes it;
 - every piece of work (filtering, counting, grouping, totals, writes, checks) and which part does it: browser, server or database;
