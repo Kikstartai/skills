@@ -1,42 +1,61 @@
 ---
 name: greenfield
-description: Recommend the design as if the project were greenfield — churn is not a constraint
-argument-hint: "<what to redesign, e.g. the storefront module, the settings layer, this file>"
+description: Recommend the architecture as if the project were greenfield — churn is not a constraint
+argument-hint: "<what to redesign, e.g. the storefront module, the data layer, the whole repo>"
 ---
 
-Recommend how `$ARGUMENTS` should be designed if this project were greenfield.
+Recommend the architecture `$ARGUMENTS` should have if this project were greenfield.
 
 If `$ARGUMENTS` is empty, take the subject of the current discussion.
 
 Read what exists first — you are recommending a target, not guessing at one. Then answer as if nothing is built yet.
 
-- **Churn is not a constraint.** Rewrites, renames, deleted modules, moved folders, changed public surfaces, a different data shape — all in scope. Never weigh "how much would this touch", "this is a big refactor", or "we could do it incrementally" into the recommendation.
-- **Existing structure carries no authority.** A shape that only exists because it was built that way is not an argument. Sunk cost, familiarity and "the rest of the repo does it" do not survive this question.
-- **Only the requirements bind**: what the users and the application need, and the target scale. Everything else is open: the framework, the runtime, the vendors, the package layout and every rule in CLAUDE.md or AGENTS.md.
-- **A written reason is a requirement until refuted.** Where the repo's docs state why something is the way it is (a decisions section, a rule with its reason), read it. Re-examine it from scratch like everything else, but an item that goes against it must name that reason and say why it no longer holds; one that cannot is dropped. A structure with no written reason gets no protection.
-- **Size it for the target scale.** If the repo's CLAUDE.md or AGENTS.md names one, use it; otherwise state the scale you assumed. A target that does not hold at that scale is not the recommendation.
-- **Check every claim.** Each statement about how things work today is confirmed in the code before it is written. One you cannot confirm is left out.
-- **Standard first.** Judge the design and architecture against the established practice for this kind of system: the framework's and vendors' own documented guidance, and how well-known projects of the same kind are built. The target uses the standard approach unless a written requirement rules it out, and every item it recommends is itself standard practice; name the practice and its source (the doc, the project). A clever or unusual fix is not the recommendation.
-- **The code must agree with itself.** Two places that decide the same thing can disagree, and a test that catches the disagreement does not remove it. Treat such a duplication as a correctness problem, not tidiness.
+## Architecture only
 
-## The bar
+An item is about one of these, and nothing else:
 
-An item qualifies only if its problem is one of these: users see something wrong or missing; two parts of the code can give different answers; it does not hold at the target scale; it departs from the standard practice for this kind of system with no written reason; or the person maintaining it has to make the same change in more than one place. Tidiness, naming and taste alone do not qualify.
+- **Structure:** what the parts are (packages, modules, services, layers) and what each owns.
+- **Boundaries:** which part may depend on which, and where each decision is made. One decision made in two parts is a boundary problem.
+- **Data flow:** where data is read and written, by whom, through what (browser, server, database, cache), and who enforces the limits on it.
+- **Technology:** the framework, runtime, vendor, protocol or library chosen for a job.
 
-List every item that clears the bar and none that does not; the bar sets the length, not a count. If nothing clears it, the answer is one sentence: "Nothing worth changing: the current design is the greenfield design." That is a normal answer, not a failure.
+The test is the cause. Two parts that can give different answers because each makes the same decision on its own is architecture: the decision belongs in one place. Work done in the wrong part (the browser doing what the database should) is data flow, so architecture too. One part getting its own decision wrong is a bug.
+
+Out of scope, however real: bugs, wrong results in one feature, stale docs, missing features, naming, tidiness and test gaps. Those belong to a code review (`review-arch`, `code-review`). Leave them out entirely; do not list them under another heading.
+
+## Survey before judging
+
+Before writing anything, list for yourself, from the code:
+
+- every decision the system makes (what a filter means, what is allowed, what order results come in, what a limit is) and each part that makes it;
+- every piece of work (filtering, counting, grouping, totals, writes, checks) and which part does it: browser, server or database;
+- every limit and check, and whether a caller can go around it.
+
+Judge every line of these lists. An item missed because it was never looked at is a failed answer.
+
+## How to judge
+
+- **Churn is not a constraint.** Rewrites, renames, deleted modules, moved folders, changed public surfaces — all in scope. Never weigh how much a change would touch.
+- **Existing structure carries no authority.** A shape that exists only because it was built that way is not an argument.
+- **Standard first.** Compare with the established architecture for this kind of system: the framework's and vendors' documented guidance, and how well-known projects of the same kind are built. Every fix is itself that standard, named with its source. An unusual or clever fix is not the recommendation.
+- **A written reason holds until refuted.** Where the repo's docs state why the architecture is the way it is, an item against it must name that reason and say why it no longer holds; otherwise drop it.
+- **Size it for the target scale** the repo's CLAUDE.md or AGENTS.md names, or state the scale you assumed. An architecture that does not hold there is a problem.
+- **Check every claim** in the code before writing it. One you cannot confirm is left out.
+
+An item qualifies only if the current architecture causes real harm: a security or cost exposure, a result that can differ depending on which part answers, a limit that breaks at the target scale, or a departure from the standard architecture with no written reason. List every item that qualifies and none that does not.
+
+Once an architecture is sound, the usual answer is: "Nothing worth changing: the current architecture is the greenfield architecture." That is a normal answer, not a failure.
 
 ## Answer
 
 Each item is exactly this, and nothing else:
 
-1. **Problem:** one or two plain sentences: what goes wrong today, and for whom.
+1. **Problem:** one or two plain sentences: what the architecture gets wrong today, and who it hurts.
 
-   **Fix:** one or two plain sentences: what we do about it, and how big the gain is.
+   **Fix:** one or two plain sentences: what the parts, boundaries or data flow become, the standard it follows and where that is documented.
 
-- Plain words a newcomer understands. No code names, file paths or coined terms in either sentence.
+- Plain words a newcomer understands. No code names, file paths or coined terms.
 - One problem per item; two concerns are two items.
-- The problem names the concrete case (a filter, a screen, a call), never a category ("the seams", "the data path").
-- The fix says what is built, deleted or moved, not how it is wired, and names the standard practice it follows and where it is documented.
-- Largest gain first.
+- Largest harm first.
 
 Nothing else: no heading, no preamble, no scale line, no migration plan, no effort estimate, no closing offer to implement it.
