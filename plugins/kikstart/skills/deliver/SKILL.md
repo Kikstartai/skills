@@ -20,7 +20,7 @@ Read the repo's CLAUDE.md or AGENTS.md first. Its **Checks** table names the sui
 5. **`build`** — invoke the `build` skill. If it fails, go back to step 1 with its diagnosis.
 6. **Commit** with the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. Never amend, never `--no-verify`, never push.
 
-A failure in step 3 or step 4 also loops back to step 1, carrying the failure as the next change to make. The run ends when every journey passes both as a test and by hand, every requirement has evidence or is marked Unverified, every finding is closed, and the build is green.
+A failure in step 3 or step 4 also loops back to step 1, carrying the failure as the next change to make. Every loop back runs steps 2 to 6 again: `wrapup` then covers every commit made since the last `wrapup` finished, with all four of its stages, never a partial review. Rework sent after the report (a reviewer's findings, a failed journey) is a new pass of the same kind: start at step 1 and run every step through 6, `wrapup` included. The run ends when every journey passes both as a test and by hand, every requirement has evidence or is marked Unverified, every finding is closed, and the build is green.
 
 ## Findings
 
