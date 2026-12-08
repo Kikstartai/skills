@@ -35,7 +35,7 @@ If `$ARGUMENTS` is empty and the conversation names no work, ask what to ship be
    - **Rework that changes behaviour**: send it back to the run with what failed and the test that will prove it, telling it to run `deliver` again from step 1 over the rework, `wrapup` included.
    - **An open decision**: settle it with the user as one design, yes or no, then treat it as rework. The run decides design choices itself; a "Blocked on me" holding one is unfinished.
 
-   Never ask for repeat runs to prove a test flaky or stable. The full suites run once, on the default branch after the merge. Your message to the user never carries a "things I saw" list.
+   Never ask for repeat runs to prove a test flaky or stable, and run no suites on the default branch after the merge: the branch's own checks are the gate. Your message to the user never carries a "things I saw" list.
 
 ## Brief
 
