@@ -39,7 +39,6 @@ A turn can end before the run does: a nested skill's "reply with only the report
 - At the start of step 1 and again at the start of every later step, call `ScheduleWakeup` with `delaySeconds` 1200 and the same loop input, as the fallback heartbeat. A turn that ends early then resumes on its own.
 - On any wakeup, find where the run stands from `git log`, the working tree and the transcript, say the step in one line, and carry on from it. Never restart a finished step.
 - `wrapup` runs inside this loop: it does not start a loop of its own.
-- **Run suites in the foreground.** A turn that ends to wait marks the session as finished in the Claude desktop app while the run is still going. Run each suite in the foreground with a timeout up to its limit (10 minutes); one that can run longer goes in the background and is waited on with `Monitor` and an until-loop on its exit. Subagents (wrapup's reviews) run in the background whatever the skill asks, so their waits still end the turn; that is accepted for independent reviews.
 - Stop the loop (`ScheduleWakeup` with `stop: true`) only in the same turn as the final report, or when blocked on me.
 
 ## Report
