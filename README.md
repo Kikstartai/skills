@@ -10,7 +10,7 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 
 | Kind | Name | What it does |
 | --- | --- | --- |
-| Skill | `ship` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; the session ends by running `deliver`. Manual only. |
+| Skill | `ship` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. Manual only. |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief (goal, requirements, tests) to committed work with no questions: implement, `wrapup`, every test suite, `/verify` in the running app, build, commit; reports the evidence per requirement. |
 | Skill | `wrapup` | Review chain over this session's commits: code review, security review, simplify, with the fast checks after each, then commit. No browser or slow suites. |
