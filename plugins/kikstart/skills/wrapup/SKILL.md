@@ -20,16 +20,16 @@ Run as a self-paced loop: invoke the `loop` skill with **no interval**, so the c
 
 ## Stages
 
-1. **Code review** — bug-hunting first. Run the `code-review` skill in a subagent (below) against the session's commit range (`git diff <range>`) rather than a pull request, and report findings here instead of posting them anywhere.
-2. **Security review** — run the `security-review` skill in a subagent (below) over the same range. It can still change design, so it must land before polish.
-3. **Simplify** — invoke the `simplify` skill last, over the same range. It applies rewrites, so running it earlier would invalidate what the first two reviewed.
+1. **Code review**: bug-hunting first. Read `git diff <range>` file by file, with enough of each touched file around the hunks to judge it, and hunt correctness bugs: wrong results, broken edge cases (empty, one, many, null, concurrent), lost errors, races, leaks, and breaks of the rules in the repo's CLAUDE.md or AGENTS.md. Include any bug you notice in a touched file that predates the range.
+2. **Security review**: over the same range, look for injection (SQL, shell, HTML), missing or bypassable authorisation, secrets in code or logs, unsafe handling of untrusted input, open redirects and request forgery, and data reaching a caller that should not see it. It can still change design, so it must land before polish.
+3. **Simplify**: last, over the same range, look for code that duplicates an existing helper, logic that can be simpler, needless work (repeated reads, a request per item, work in a render or a hot loop), and code at the wrong level (a decision in a caller that belongs in a shared module). Apply the rewrites. It runs last because running it earlier would invalidate what the first two reviewed.
 4. **Commit** — commit the fixes the earlier stages produced.
 
 Each of stages 1–3 is: review → act on the findings → fast checks → report in a few lines → next stage. Act on every finding that is a real defect or a real simplification, including one that predates the range; drop the rest with a one-line reason rather than asking. When two stages pull opposite ways, fix it so both are satisfied. A trade-off you would flag in your own design is a finding too: build the better design. Escalate to me only a finding whose fix is a design decision I have not already settled — and while waiting, finish everything that does not depend on the answer.
 
-**Stages 1 and 2 run in a subagent, never through the Skill tool in this session.** Both skills arrive as a fresh instruction that ends "reply with only the report", which ends this session's turn and stops the chain. Spawn one general-purpose subagent per stage with the Agent tool, in the foreground, telling it to invoke that skill over `<range>`, report findings without posting them anywhere, change no file, and return the report as its final message. Tell it also to list, marked as already there, any bug or security issue it noticed in the files the range touches that the skill's own scope leaves out; those are findings like any other. Its report comes back as a tool result; act on it here. Simplify stays in this session, since it applies rewrites.
+**Every stage runs here, in this turn: no subagent and no skill.** In the Claude desktop app a subagent runs in the background, so waiting for one ends this session's turn and marks the session as finished while the chain is still running; whoever started the session has to keep clicking in to find it still working. The `code-review`, `security-review` and `simplify` skills each either end the turn with "reply with only the report" or fan out to background agents, so none of them is invoked. Do each review yourself by reading the diff, as each stage describes.
 
-Any other stage instruction about the final reply governs that stage's report, not the turn: print the report, then go straight on to the next stage. The chain ends only after stage 4.
+Each stage's report is printed, then the chain goes straight on to the next stage. The chain ends only after stage 4.
 
 ## Fast checks
 
