@@ -18,7 +18,7 @@ It runs in two phases, after an optional pilot, then the report:
 - **Build:** write the code, turn the journeys into specs, one commit per requirement. No time limit.
 - **Verify:** review, tests and journeys by hand on the finished work, committing each fix. Stops at 60 minutes.
 
-Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM.", or "Build: done, N commits. Waiting: <title> is verifying." while another session verifies first), and as the first line of the final report. A pilot posts "Pilot: started." and "Pilot: done, N commits. Waiting for your check." as the first line of its report.
+Every message that ends a turn starts with the phase name (Pilot, Build, Verify or Waiting), so whoever watches the session can tell which phase it is in; a turn that ends while background work runs names the step, as in "Verify: code review running, 14 of 60 min." Post a one-line status at three moments: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM.", or "Build: done, N commits. Waiting: <title> is verifying." while another session verifies first), and as the first line of the final report. A pilot posts "Pilot: started." and "Pilot: done, N commits. Waiting for your check." as the first line of its report.
 
 Input: a brief in the conversation or named by `$ARGUMENTS`. Read the repo's CLAUDE.md or AGENTS.md first for how to run its tests and build, and its commit rules; where it names no commands, use the `package.json` scripts.
 
