@@ -57,7 +57,11 @@ A real defect in this run's work is fixed. An older bug in the lines this run to
 
 ## Commit rules
 
-Commit once per requirement during the build, and each verification fix as it is made, using the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns, so the numbers outlive the session.
+Commit once per requirement during the build, and each verification fix as it is made, using the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns on one line of its own, in this form, so runs can be compared with `git log --grep "^Verify:"`:
+
+`Verify: <total> min — review <n>, tests <n>, journeys by hand <n>; <k> reruns (<steps rerun, or none>); limit <hit|not hit>`
+
+For example: `Verify: 34 min — review 6, tests 18, journeys by hand 10; 1 rerun (tests); limit not hit`. The line is fixed so a later change to this skill can be judged by comparing it across runs.
 
 ## Staying alive
 
