@@ -1,21 +1,21 @@
 ---
-name: ship
-description: Hand a major piece of work to an unattended agent session in its own git worktree, running as a self-paced loop until done and committing as it goes. The brief is confirmed with the user before anything is spawned, unless --go is passed. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "ship this in a worktree", "/ship <thing>" — or when a task is large enough to hand off rather than do inline. Also use when splitting work across two or more dependent sessions.
+name: handoff
+description: Hand a major piece of work to an unattended agent session in its own git worktree, running as a self-paced loop until done and committing as it goes. The brief is confirmed with the user before anything is spawned, unless --go is passed. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "hand this off to a worktree", "/handoff <thing>" — or when a task is large enough to hand off rather than do inline. Also use when splitting work across two or more dependent sessions.
 argument-hint: "<the work, e.g. add the inventory ledger tables and module> [--go]"
 allowed-tools: Read, Grep, Glob, Skill, Bash, PowerShell, AskUserQuestion, mcp__ccd_session__start_session
 ---
 
-# Ship
+# Handoff
 
 Compose an unattended worktree session for `$ARGUMENTS`, confirm the brief with the user, then spawn it as a new session. Nothing is spawned before the user has said yes.
 
 With `--go` in the arguments, skip the confirmation: the user's `--go` is the yes. Drop the flag from the work it describes, take your own recommendation on every point you would otherwise have asked about, write each into **Design — decided** with its reason, and spawn in the same turn. Everything else holds: the investigation, every Brief section and the harness.
 
-If `$ARGUMENTS` is empty and the conversation names no work, ask what to ship before doing anything else.
+If `$ARGUMENTS` is empty and the conversation names no work, ask what to hand off before doing anything else.
 
 ## Procedure
 
-0. **Check you can spawn.** If `mcp__ccd_session__start_session` is not available, say that `ship` needs the Claude desktop app's sessions, offer to print the brief for the user to paste into a fresh worktree session themselves, and stop. Continue only if the user takes that offer, and then print the final prompt in one fenced block in step 5 instead of spawning.
+0. **Check you can spawn.** If `mcp__ccd_session__start_session` is not available, say that `handoff` needs the Claude desktop app's sessions, offer to print the brief for the user to paste into a fresh worktree session themselves, and stop. Continue only if the user takes that offer, and then print the final prompt in one fenced block in step 5 instead of spawning.
 
 1. **Find the repo's harness.** Read the repo's CLAUDE.md or AGENTS.md. If either points to an agent-session contract, read it and restate its harness sections in full in the prompt, never paraphrased: the spawned session shares no context with you, and neither memory nor gitignored `.claude/` rules, settings and hooks travel into a worktree. Otherwise, state the **Default harness** below in the prompt, filled in with the repo's real commands from CLAUDE.md, AGENTS.md and `package.json`.
 

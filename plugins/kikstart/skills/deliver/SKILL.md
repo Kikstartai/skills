@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Take a defined feature brief (goal, requirements, the tests that prove them) from implementation to committed, evidenced work with no questions — implement in a loop, wrapup, every test suite, /verify in the running app, build, commit. Use when handed a brief to deliver unattended, "deliver this", "/deliver <brief>", or as the last task of a ship session.
+description: Take a defined feature brief (goal, requirements, the tests that prove them) from implementation to committed, evidenced work with no questions — implement in a loop, wrapup, every test suite, /verify in the running app, build, commit. Use when handed a brief to deliver unattended, "deliver this", "/deliver <brief>", or as the last task of a handoff session.
 argument-hint: "<the brief, or a path naming one>"
 ---
 

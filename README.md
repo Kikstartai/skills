@@ -10,7 +10,7 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 
 | Kind | Name | What it does |
 | --- | --- | --- |
-| Skill | `ship` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. |
+| Skill | `handoff` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief (goal, requirements, tests) to committed work with no questions: implement, `wrapup`, every test suite, `/verify` in the running app, build, commit; reports the evidence per requirement. |
 | Skill | `wrapup` | Review chain over this session's commits: code review, security review, size review, simplify, with the fast checks after each, then commit. No browser or slow suites. |
@@ -24,7 +24,7 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | Skill | `system-design` | Designs a system from a one-line prompt and renders it as one HTML architecture page. |
 | Agent | `comment-sicko` | Deletes comments that don't earn their place and flags the code they excuse; never edits code. |
 
-`deliver`, `wrapup` and `spawn` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `ship` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
+`deliver`, `wrapup` and `spawn` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `handoff` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
 
 ### Next.js repos
 
@@ -51,7 +51,7 @@ Or inside a session:
 /plugin install kikstart@kikstart
 ```
 
-Plugin skills are namespaced: `/kikstart:ship`, `/kikstart:wrapup`, `/kikstart:build`.
+Plugin skills are namespaced: `/kikstart:handoff`, `/kikstart:wrapup`, `/kikstart:build`.
 
 ## Updating
 
