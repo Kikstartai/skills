@@ -1,6 +1,6 @@
 ---
 name: deliver
-description: Take an approved feature brief (goal, requirements with their proof, journeys) to committed, proven work, unattended and without questions — build, then verify once when finished (code review, security review when the change touches security, simplify, tests, journeys by hand at phone width) within 60 minutes, fixing failures narrowly. Use when handed a brief to deliver unattended, "deliver this", "/deliver <brief>", or as the work of a handoff session.
+description: Take an approved feature brief (goal, requirements with their proof, journeys) to committed, proven work, unattended and without questions — an optional pilot slice that stops for the user's check, then build, then verify once when finished (code review, security review when the change touches security, simplify, tests, journeys by hand at phone width) within 60 minutes, fixing failures narrowly. Use when handed a brief to deliver unattended, "deliver this", "/deliver <brief>", or as the work of a handoff session.
 argument-hint: "<the brief, or a path naming one>"
 ---
 
@@ -12,14 +12,24 @@ argument-hint: "<the brief, or a path naming one>"
 
 **Done when:** every requirement has its evidence, every journey passes as a spec and by hand, the build is green and the work is committed. Otherwise, what is left is listed under **Blocked on me** or **Unverified**.
 
-It runs in two phases, then the report:
+It runs in two phases, after an optional pilot, then the report:
 
+- **Pilot**, only when the brief names a pilot slice: build that slice and stop for the user's check before the rest.
 - **Build:** write the code, turn the journeys into specs, one commit per requirement. No time limit.
 - **Verify:** review, tests and journeys by hand on the finished work, committing each fix. Stops at 60 minutes.
 
-Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM.", or "Build: done, N commits. Waiting: <title> is verifying." while another session verifies first), and as the first line of the final report.
+Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM.", or "Build: done, N commits. Waiting: <title> is verifying." while another session verifies first), and as the first line of the final report. A pilot posts "Pilot: started." and "Pilot: done, N commits. Waiting for your check." as the first line of its report.
 
 Input: a brief in the conversation or named by `$ARGUMENTS`. Read the repo's CLAUDE.md or AGENTS.md first for how to run its tests and build, and its commit rules; where it names no commands, use the `package.json` scripts.
+
+## Pilot
+
+Only when the brief names a pilot slice. Build only that slice, turn its journey into a spec as the Build section says, and run the slice's tests and that spec. Commit, report and stop: the stop is planned in the brief, so it is not a question. The report is the status line, the slice's commits, what to look at and how to run it, its test results, and **Decided**.
+
+On the answer, carry on:
+
+- **Continue:** build the rest.
+- **A change:** apply it. Redo the slice and stop again if told to; otherwise build the rest with the change.
 
 ## Build
 
@@ -67,7 +77,7 @@ For example: `Verify: 34 min — review 6, tests 18, journeys by hand 10; 1 reru
 
 ## Staying alive
 
-Run as a self-paced loop: invoke the `loop` skill with no interval, and keep one 1200-second `ScheduleWakeup` fallback set while the run is unattended. While waiting for another session to finish verifying, the 5-minute check-again wakeup replaces the fallback. On a wakeup, find where the run stands from `git log`, the tree and the transcript, and carry on; never restart a finished step. Don't end the turn after a nested skill's report or while a suite runs in the background. Stop the loop only with the final report, or when blocked.
+Run as a self-paced loop: invoke the `loop` skill with no interval, and keep one 1200-second `ScheduleWakeup` fallback set while the run is unattended. While waiting for another session to finish verifying, the 5-minute check-again wakeup replaces the fallback. On a wakeup, find where the run stands from `git log`, the tree and the transcript, and carry on; never restart a finished step. Don't end the turn after a nested skill's report or while a suite runs in the background. Stop the loop only at the pilot stop, with the final report, or when blocked.
 
 ## Report
 
