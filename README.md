@@ -12,8 +12,8 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | --- | --- | --- |
 | Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, then runs a short acceptance check (main journeys once at phone width, 30-minute stop). |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
-| Skill | `deliver` | Takes a brief to committed, proven work with no questions. Builds, then verifies once when finished: `wrapup`, build, the suites the change needs, journeys by hand at phone width. A failure re-runs only that step, at most three rounds. |
-| Skill | `wrapup` | Reviews a session's committed work once: code review (bugs and size), security review when the change touches security, simplify, then quick checks and commit. No build, suites or browser. |
+| Skill | `deliver` | Takes a brief to committed, proven work with no questions: builds, then verifies once within 60 minutes (code review, security review when it applies, simplify, tests, journeys by hand at phone width), re-running only a failed step for at most three rounds. |
+| Skill | `wrapup` | Reviews a session's committed work once when you run it yourself: code review, security review when it applies, simplify, then lint, typecheck, unit tests and the build, and commit. |
 | Skill | `property-tests` | Reads a source file and writes the fast-check property tests it deserves, then acts on every counterexample. |
 | Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. |
 | Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. |
