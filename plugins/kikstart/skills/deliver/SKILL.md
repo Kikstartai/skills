@@ -12,6 +12,13 @@ argument-hint: "<the brief, or a path naming one>"
 
 **Done when:** every requirement has its evidence, every journey passes as a spec and by hand, the build is green and the work is committed. Otherwise, what is left is listed under **Blocked on me** or **Unverified**.
 
+It runs in two phases, then the report:
+
+- **Build:** write the code, turn the journeys into specs, one commit per requirement. No time limit.
+- **Verify:** review, tests and journeys by hand on the finished work, committing each fix. Stops at 60 minutes.
+
+Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM."), and as the first line of the final report.
+
 Input: a brief in the conversation or named by `$ARGUMENTS`. Read the repo's CLAUDE.md or AGENTS.md first for how to run its tests and build, and its commit rules; where it names no commands, use the `package.json` scripts.
 
 ## Build
@@ -20,7 +27,7 @@ If the brief has no journeys, write three to six click-by-click scripts with exp
 
 Implement the brief. Turn each journey into an e2e spec that follows its script exactly, using only real clicks, typing and key presses: no shortcut the script doesn't name, no state set from code, no step skipped, no expected result changed to make it pass. The specs are committed and stay in the suite.
 
-Commit as you go, one commit per coherent piece, so verification reviews the run's commits. Nothing is verified between edits; judge your own work as you go. Building has no time limit.
+Commit once per requirement in the brief, when it is built, plus a separate commit for each refactor, so each commit maps to something the brief asked for and can be reverted alone, and verification reviews the run's commits. Nothing is verified between edits; judge your own work as you go. Building has no time limit.
 
 ## Verify once, when the work is finished
 
@@ -50,7 +57,7 @@ A real defect in this run's work is fixed. An older bug in the lines this run to
 
 ## Commit rules
 
-Commit during the build and commit each verification fix as it is made, using the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns, so the numbers outlive the session.
+Commit once per requirement during the build, and each verification fix as it is made, using the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns, so the numbers outlive the session.
 
 ## Staying alive
 
@@ -58,12 +65,13 @@ Run as a self-paced loop: invoke the `loop` skill with no interval, and keep one
 
 ## Report
 
-These headings and nothing else:
+The status line, then these headings and nothing else:
 
+- **Build** — the number of commits and the build's duration.
+- **Verify** — each step's result and time, each fix and the rerun it caused, and the 60-minute limit: within it, or what it cut off.
 - **Journeys** — each journey → its spec and the result of driving it by hand.
 - **Evidence** — each requirement → the test or check that proves it.
 - **Test health** — suites run with their times, suites skipped with their reasons, flaky tests with their files.
-- **Timings** — each verification step's time, reruns and their causes, and the 60-minute limit.
 - **Unverified** — each requirement not proven, with what was tried, or "nothing".
 - **Decided** — each call the brief left open and what you chose, or "nothing".
 - **Old bugs** — each with its file, or "nothing".
