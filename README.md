@@ -10,10 +10,10 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 
 | Kind | Name | What it does |
 | --- | --- | --- |
-| Skill | `handoff` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. |
+| Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, then runs a short acceptance check (main journeys once at phone width, 30-minute stop). |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
-| Skill | `deliver` | Takes a brief (goal, requirements, tests) to committed work with no questions: implement, `wrapup`, every test suite, `/verify` in the running app, build, commit; reports the evidence per requirement. |
-| Skill | `wrapup` | Review chain over this session's commits: code review, security review, size review, simplify, with the fast checks after each, then commit. No browser or slow suites. |
+| Skill | `deliver` | Takes a brief to committed, proven work with no questions. Builds, then verifies once when finished: quick checks, `wrapup`, build, the suites the change needs, journeys by hand at phone width. A failure re-runs only that check, at most three rounds; verification stops at twice its expected time. |
+| Skill | `wrapup` | Reviews a session's committed work once: code review (bugs and size), security review when the change touches security, simplify, then quick checks and commit. No build, suites or browser. |
 | Skill | `property-tests` | Reads a source file and writes the fast-check property tests it deserves, then acts on every counterexample. |
 | Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. |
 | Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. |
