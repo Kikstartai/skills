@@ -20,7 +20,7 @@ If the brief has no journeys, write three to six click-by-click scripts with exp
 
 Implement the brief. Turn each journey into an e2e spec that follows its script exactly, using only real clicks, typing and key presses: no shortcut the script doesn't name, no state set from code, no step skipped, no expected result changed to make it pass. The specs are committed and stay in the suite.
 
-Nothing is verified between edits; judge your own work as you go. Building has no time limit.
+Commit as you go, one commit per coherent piece, so verification reviews the run's commits. Nothing is verified between edits; judge your own work as you go. Building has no time limit.
 
 ## Verify once, when the work is finished
 
@@ -48,9 +48,9 @@ Rework sent after the report is a fix of the same kind: the specific failure, fi
 
 A real defect in this run's work is fixed. An older bug in the lines this run touched is fixed too. Any other older bug or security issue you notice is listed under **Old bugs** with its file, not fixed. A choice between designs the brief can't settle is yours: pick the one the repo's rules favour and report it under **Decided**.
 
-## Commit
+## Commit rules
 
-Use the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns, so the numbers outlive the session.
+Commit during the build and commit each verification fix as it is made, using the repo's commit rules: new commits, single-line subjects, explicit file paths, only files this run changed. A refactor goes in its own commit whose subject says so. Never amend, never `--no-verify`, never push. The final commit's body records each verification step's time and any reruns, so the numbers outlive the session.
 
 ## Staying alive
 
