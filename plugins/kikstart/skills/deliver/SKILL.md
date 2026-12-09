@@ -17,7 +17,7 @@ It runs in two phases, then the report:
 - **Build:** write the code, turn the journeys into specs, one commit per requirement. No time limit.
 - **Verify:** review, tests and journeys by hand on the finished work, committing each fix. Stops at 60 minutes.
 
-Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM."), and as the first line of the final report.
+Post a one-line status, starting with the phase name, at three moments, so whoever watches the session can tell which phase it is in: when the build starts ("Build: started, N requirements."), when it ends ("Build: done, N commits. Verify: started HH:MM, stops by HH:MM.", or "Build: done, N commits. Waiting: <title> is verifying." while another session verifies first), and as the first line of the final report.
 
 Input: a brief in the conversation or named by `$ARGUMENTS`. Read the repo's CLAUDE.md or AGENTS.md first for how to run its tests and build, and its commit rules; where it names no commands, use the `package.json` scripts.
 
@@ -30,6 +30,8 @@ Implement the brief. Turn each journey into an e2e spec that follows its script 
 Commit once per requirement in the brief, when it is built, plus a separate commit for each refactor, so each commit maps to something the brief asked for and can be reverted alone, and verification reviews the run's commits. Nothing is verified between edits; judge your own work as you go. Building has no time limit.
 
 ## Verify once, when the work is finished
+
+Before verifying, check whether another session in this repo is verifying, because sessions verifying at once collide on ports, the dev server and test data. List the sessions with `mcp__ccd_session_mgmt__list_sessions`, keep the live, working ones whose worktree or branch belongs to this repository, and read each one's latest status line with `mcp__ccd_session_mgmt__list_events` (small limit). Read only, never message them: a message interrupts their work. If one is verifying ("Verify: started" with no final report after it), post "Build: done, N commits. Waiting: <its title> is verifying." and check again in 5 minutes with `ScheduleWakeup`; otherwise start. If those tools aren't available, verify straight away. The 60-minute limit counts from when verification starts, not while waiting.
 
 Verification runs from the start of the code review to the last journey by hand, and stops at 60 minutes. Read the clock when it starts and record each step's time. At 60 minutes, stop and report what passed, what failed and what didn't run under **Blocked on me**.
 
@@ -65,7 +67,7 @@ For example: `Verify: 34 min — review 6, tests 18, journeys by hand 10; 1 reru
 
 ## Staying alive
 
-Run as a self-paced loop: invoke the `loop` skill with no interval, and keep one 1200-second `ScheduleWakeup` fallback set while the run is unattended. On a wakeup, find where the run stands from `git log`, the tree and the transcript, and carry on; never restart a finished step. Don't end the turn after a nested skill's report or while a suite runs in the background. Stop the loop only with the final report, or when blocked.
+Run as a self-paced loop: invoke the `loop` skill with no interval, and keep one 1200-second `ScheduleWakeup` fallback set while the run is unattended. While waiting for another session to finish verifying, the 5-minute check-again wakeup replaces the fallback. On a wakeup, find where the run stands from `git log`, the tree and the transcript, and carry on; never restart a finished step. Don't end the turn after a nested skill's report or while a suite runs in the background. Stop the loop only with the final report, or when blocked.
 
 ## Report
 

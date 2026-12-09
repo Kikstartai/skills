@@ -50,7 +50,7 @@ Start one session per brief with `mcp__ccd_session__start_session`: `initiation:
 The prompt is the brief plus the repo's session contract. If CLAUDE.md or AGENTS.md points to an agent-session contract, restate it in full: memory, gitignored rules and settings don't travel into a worktree. Otherwise restate this default:
 
 - **Setup:** a worktree has tracked files only. Run the repo's worktree setup script, or copy the documented env files and install, before anything else.
-- **Work:** run `deliver` over the brief. Its report is the final message.
+- **Work:** run `deliver` over the brief; it waits while another session in the repo is verifying. Its report is the final message.
 - **Stops:** stop only when `deliver` is done or blocked on something only the user can supply (access, credentials, a paid service, a broken tool). Never stop to ask a design question. At a usage limit, do nothing; the app or the user resumes the session.
 - **Commits:** on the worktree branch, never the default branch, never pushed. Explicit paths, never `--no-verify` or `--amend`. Format only touched files.
 - **Merging:** merge the default branch in before verification starts, so it runs on the tree that will merge. Prefer the default branch's approach where both solved the same problem.
