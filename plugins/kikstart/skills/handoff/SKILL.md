@@ -55,7 +55,7 @@ The prompt is the brief plus the repo's session contract. If CLAUDE.md or AGENTS
 - **Commits:** on the worktree branch, never the default branch, never pushed. Explicit paths, never `--no-verify` or `--amend`. Format only touched files.
 - **Merging:** merge the default branch in before verification starts, so it runs on the tree that will merge. Prefer the default branch's approach where both solved the same problem.
 
-Work that depends on another piece starts only once that piece has landed on its base branch: start the independent session now, and start the dependent one yourself when the first is accepted. A session never waits idle on another.
+Work that depends on another piece starts only once that piece has landed on its base branch: start the independent session now, and start the dependent one yourself when the first is accepted, so no session sits idle waiting for a dependency.
 
 Then report in a few lines what each session covers and that resuming needs the app open and the machine awake. Stay free to talk; never poll the session.
 
@@ -70,7 +70,7 @@ When the session reports, treat its claims as leads. Read the clock first; the a
 
 Close what you find by its size:
 
-- **A small fix** (an out-of-date test, a missed style rule, a few lines that change no settled behaviour): make it on the run's branch, run only the tests that cover it plus the quick checks, and commit.
+- **A small fix** (an out-of-date test, a missed style rule, a few lines that change no settled behaviour): make it on the run's branch, run only the tests that cover it plus lint and typecheck, and commit.
 - **A behaviour change:** send it back to the session as the specific failure plus the test that will prove it. `deliver` fixes it as one round. After three rounds on the same failure, it comes to the user with the evidence.
 - **An open decision:** bring it to the user as one yes-or-no question, then treat the answer as a behaviour change.
 
