@@ -1,19 +1,19 @@
 ---
 name: handoff
-description: Hand a major piece of work to an unattended session in its own git worktree, then take it back finished. Writes a brief the session can work from alone, confirms it with the user (unless --go), starts the session to run `deliver`, and runs a short acceptance check when it reports. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "hand this off to a worktree", "/handoff <thing>" — or when a task is too large to do in this session. Also use when splitting work across dependent sessions.
+description: Hand a major piece of work to an unattended session in its own git worktree, then take it back finished. Writes a brief the session can work from alone, confirms it with the user (unless --go), starts the session to run `deliver`, runs a short acceptance check when it reports, and lands the accepted work on the default branch. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "hand this off to a worktree", "/handoff <thing>" — or when a task is too large to do in this session. Also use when splitting work across dependent sessions.
 argument-hint: "<the work, e.g. add the inventory ledger tables and module> [--go]"
-allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQuestion, mcp__ccd_session__start_session
+allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQuestion, ScheduleWakeup, mcp__ccd_session__start_session
 ---
 
 # Handoff
 
-**Goal:** get a piece of work built and verified without the user in the loop, and hand it back accepted.
+**Goal:** get a piece of work built and verified without the user in the loop, accepted, and landed on the default branch.
 
 **Why it works this way:** the new session knows nothing of this conversation, so the brief must stand alone. A wrong brief wastes a whole unattended run, so the user approves it first. The user's time is the scarce resource, so the session decides ordinary questions itself and stops only for what only the user can supply.
 
-**Done when:** the work is accepted on its branch with evidence for every requirement, or what is left is something only the user can supply.
+**Done when:** the work is accepted with evidence for every requirement and landed on the default branch, or what is left is something only the user can supply.
 
-`handoff` builds and tests nothing itself. The session it starts does all building and verifying through `deliver`; `handoff` writes the brief and accepts the result.
+`handoff` builds nothing itself. The session it starts does all building and verifying through `deliver`; `handoff` writes the brief, accepts the result and lands it.
 
 If `$ARGUMENTS` is empty and the conversation names no work, ask what to hand off. If `mcp__ccd_session__start_session` is not available, say that `handoff` needs the Claude desktop app's sessions and offer to print the brief for the user to paste into a fresh worktree session.
 
@@ -52,10 +52,10 @@ The prompt is the brief plus the repo's session contract. If CLAUDE.md or AGENTS
 - **Setup:** a worktree has tracked files only. Run the repo's worktree setup script, or copy the documented env files and install, before anything else.
 - **Work:** run `deliver` over the brief; it waits while another session in the repo is verifying. Its report is the final message.
 - **Stops:** stop only when `deliver` is done or blocked on something only the user can supply (access, credentials, a paid service, a broken tool). Never stop to ask a design question. At a usage limit, do nothing; the app or the user resumes the session.
-- **Commits:** on the worktree branch, never the default branch, never pushed. Explicit paths, never `--no-verify` or `--amend`. Format only touched files.
+- **Commits:** on the worktree branch, never the default branch (`handoff` lands the work), never pushed. Explicit paths, never `--no-verify` or `--amend`. Format only touched files.
 - **Merging:** merge the default branch in before verification starts, so it runs on the tree that will merge. Prefer the default branch's approach where both solved the same problem.
 
-Work that depends on another piece starts only once that piece has landed on its base branch: start the independent session now, and start the dependent one yourself when the first is accepted, so no session sits idle waiting for a dependency.
+Work that depends on another piece starts only once that piece has landed on its base branch: start the independent session now, and start the dependent one yourself when the first has landed, so no session sits idle waiting for a dependency.
 
 Then report in a few lines what each session covers and that resuming needs the app open and the machine awake. Stay free to talk; never poll the session.
 
@@ -75,3 +75,13 @@ Close what you find by its size:
 - **An open decision:** bring it to the user as one yes-or-no question, then treat the answer as a behaviour change.
 
 Report how long acceptance took, and never pass a "things I saw" list to the user: each item is fixed, sent back or asked.
+
+## 5. Land
+
+Once the work is accepted, land it on the default branch in the main checkout, locally and never pushed, without asking:
+
+1. If the default branch moved since the session merged it in, merge it into the work's branch and run lint, typecheck, unit tests and the build once. A failure goes back to the session as one fix round, the same as a behaviour change.
+2. Fast-forward the default branch in the main checkout to the work's branch.
+3. If git refuses because uncommitted files there would be overwritten, those changes belong to someone else: leave them, check again every 5 minutes with `ScheduleWakeup`, and land once they clear.
+
+A repo whose CLAUDE.md or AGENTS.md describes landing differently is followed instead. Report the landed commit.

@@ -10,7 +10,7 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 
 | Kind | Name | What it does |
 | --- | --- | --- |
-| Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, then runs a short acceptance check (main journeys once at phone width, 30-minute stop). |
+| Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, then runs a short acceptance check (main journeys once at phone width, 30-minute stop) and lands the accepted work on the default branch, locally. |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief to committed, proven work with no questions: builds, then verifies once within 60 minutes (code review, security review when it applies, simplify, tests, journeys by hand at phone width), re-running only a failed step for at most three rounds. |
 | Skill | `wrapup` | Reviews a session's committed work once when you run it yourself: code review, security review when it applies, simplify, then lint, typecheck, unit tests and the build, and commit. |
