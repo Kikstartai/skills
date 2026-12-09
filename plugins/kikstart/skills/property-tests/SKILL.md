@@ -1,8 +1,7 @@
 ---
 name: property-tests
 description: Read a source file and write the property tests it deserves (round trip, canonical form, idempotence, invariants, equivalence, monotonicity) with fast-check, then act on every counterexample. Use when asked to "add property tests", "fuzz this file", "write fast-check tests for X", "find edge cases in X", or to harden a parser, codec, normalizer or validator.
-metadata:
-  argument-hint: <file>
+argument-hint: "<file>"
 ---
 
 # Property tests

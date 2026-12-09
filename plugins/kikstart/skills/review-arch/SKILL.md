@@ -21,7 +21,7 @@ Read the repo's CLAUDE.md or AGENTS.md and, if present, `docs/ARCH-REVIEW.md` be
 
 The ledger is `docs/arch-reviews/<folder>.md` unless the repo's arch-review doc names another location or naming rule. `<folder>` defaults to the folder's last path segment.
 
-**Read the ledger before anything else.** A prior run's rulings are settled: its non-findings are not re-raised, its explicit rejections are not re-proposed, and its deferred items carry their blocker forward until that blocker changes. Scope the new pass to what changed since — `git diff --stat <last-run-commit>..HEAD -- <folder>` — and say so in the verdict. Append the new pass above the old one in that file rather than replacing it; the previous run's rule proposals and reasoning stay.
+**Read the ledger next, before the review.** A prior run's rulings are settled: its non-findings are not re-raised, its explicit rejections are not re-proposed, and its deferred items carry their blocker forward until that blocker changes. Scope the new pass to what changed since — `git diff --stat <last-run-commit>..HEAD -- <folder>` — and say so in the verdict. Append the new pass above the old one in that file rather than replacing it; the previous run's rule proposals and reasoning stay.
 
 ---
 
@@ -86,7 +86,6 @@ Rules for findings:
 - Say plainly when a finding is a judgment call rather than a convention violation.
 - Do not recommend a change whose only justification is symmetry with a pattern the repo has already rejected — read the docs and CLAUDE.md / AGENTS.md before proposing one.
 - If the folder is clean under a lens, say so in one line rather than manufacturing findings.
-- Trace a cache tag to every writer before reporting a missing invalidation. A shared revalidate helper in another module may already call `updateTag` with a name that matches the tag exactly.
 - A predicate called twice is not duplication when it is a type guard. Narrowing a union in both branches is work a hoisted `const` cannot do; check what the false branch is typed as before proposing the hoist.
 - A zero-caller export is only dead if nothing claims it. Read the feature's doc and any comment at the definition first — one held for a surface still to be built is not dead. When a decision keeps such an export, write the reason at the definition **and** in the doc, so the next sweep doesn't re-raise it.
 - A dev-gated debug string is not user-facing copy. Remove the English word rather than adding a message key in every language.
@@ -149,7 +148,7 @@ Batch findings into one commit only when **both** hold: they edit the same files
 
 Run the checks the arch-review doc lists; without one, the lint, typecheck and guard scripts CLAUDE.md / AGENTS.md names. Typecheck each affected workspace, and run every guard script the change could break. Run the full pre-build check set once before the final commit of the session regardless. Rebuild any package a dependent consumes from its built output before typechecking that dependent.
 
-Re-run a failed gate before believing it. `tsc` reading a file mid-save reports syntax errors in files this session never touched, and a stale generated type file (Next.js `.next/types/validator.ts`) names routes that no longer exist — if the missing modules are routes your change never touched, it is the artifact, not you.
+Re-run a failed gate before believing it. `tsc` reading a file mid-save reports syntax errors in files this session never touched, and a stale generated type file names routes that no longer exist — if the missing modules are routes your change never touched, it is the artifact, not you.
 
 **Verify — only when the change has a runtime surface.**
 
@@ -160,9 +159,7 @@ Batch it. One dev-server boot, one pass over every affected route, rather than a
 An item that adds or widens a guard is verified by making it fail: perturb one value, watch the guard exit non-zero, revert, watch it pass. A guard added to a tree that already passes is otherwise indistinguishable from one that passes vacuously.
 
 - Use the dev server the user already has running. Starting a second one just collides on the port.
-- Before trusting a green verify, find a discriminator that proves the server is serving your code — a visible string one of the items changed does this for free. A refactor that is behaviour-identical by construction leaves no such string: perturb data the change reads, watch two independent surfaces follow it, and revert. A gated route still runs its `generateMetadata`, so perturb a value that metadata emits (a canonical, a title) to prove a moved export is what the gated route serves. A metadata **image** route — `icon.tsx`, `opengraph-image.tsx` — is the cheapest discriminator of all: change the constant behind its `size` export, fetch the route, and read the served PNG's pixel dimensions. It needs no session, no seeded data and no module, and the dimensions are unambiguous in a way a rendered string is not.
-- A client's handling of a failed server action is reachable without a real outage: in the one `eval` that clicks, replace `window.fetch` with a function that rejects every `POST`. Drive it before the edit too, so the error boundary it lands on is the baseline.
-- A change React Compiler can miscompile — a promise derived in render, `params.then()` replacing a page-local async wrapper — needs a runtime check, not just a typecheck. Drive two variants of the same route and assert they differ; identical output proves nothing.
+- Before trusting a green verify, find a discriminator that proves the server is serving your code — a visible string one of the items changed does this for free. A refactor that is behaviour-identical by construction leaves no such string: perturb data the change reads, watch two independent surfaces follow it, and revert.
 - A failing automated check proves the check failed. Drive the case by hand before writing "broken" anywhere.
 - Settle the page before you read it, or a clean snapshot is a false pass. A route whose body suspends renders its shell first, so a snapshot taken straight after `open` shows the header and the spinner and no error — the throw lands seconds later and replaces the whole tree with the error boundary. Always wait for network idle between `open` and `snapshot`, and apply the same settle to the control route: an unsettled control "passes" too, and the pair then reads as a defect unique to the route under review.
 - A runtime error that appears after your change is not yet yours. Restore the pre-change shape in the working tree, reload, and see whether it reproduces — that A/B is cheap and separates your regression from a defect the run merely uncovered. One the run uncovered becomes its own worklist item and its own commit, scoped to the module it actually lives in.

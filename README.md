@@ -10,19 +10,19 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 
 | Kind | Name | What it does |
 | --- | --- | --- |
-| Skill | `ship` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. Manual only. |
+| Skill | `ship` | Drafts a brief for an unattended worktree session, confirms it with you, then spawns it; `--go` skips the confirmation and spawns straight away. The session ends by running `deliver`. |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief (goal, requirements, tests) to committed work with no questions: implement, `wrapup`, every test suite, `/verify` in the running app, build, commit; reports the evidence per requirement. |
-| Skill | `wrapup` | Review chain over this session's commits: code review, security review, simplify, with the fast checks after each, then commit. No browser or slow suites. |
+| Skill | `wrapup` | Review chain over this session's commits: code review, security review, size review, simplify, with the fast checks after each, then commit. No browser or slow suites. |
 | Skill | `property-tests` | Reads a source file and writes the fast-check property tests it deserves, then acts on every counterexample. |
-| Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. Manual only. |
-| Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. Manual only. |
+| Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. |
+| Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. |
 | Skill | `review-doc` | Checks one doc against the code it describes and rewrites it shorter and current, in one commit. |
 | Skill | `walkthrough` | Walks through how a feature works, one step at a time; `--diff` also compares the old code with the new. |
 | Skill | `gist` | Three-part summary: today, what changes, what you'd notice. |
 | Skill | `greenfield` | Recommends a design as if nothing were built yet. |
 | Skill | `system-design` | Designs a system from a one-line prompt and renders it as one HTML architecture page. |
-| Agent | `comment-sicko` | Flags comments for deletion and the code they excuse. Report only. |
+| Agent | `comment-sicko` | Deletes comments that don't earn their place and flags the code they excuse; never edits code. |
 
 `deliver`, `wrapup` and `spawn` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `ship` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
 

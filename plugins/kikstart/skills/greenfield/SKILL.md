@@ -29,7 +29,7 @@ First name the product: what the repo ships or runs for its users. Review that a
 
 ## Read every part
 
-Split the product into its parts (each package, service or top-level module), then have each part read in full: every source file, not a sample. Where you can start subagents, give each part its own reader with the same brief (the three lists below, for its part only, each claim with its file and line, and the list of files it read), and run them in parallel. Where you cannot, read the parts one at a time yourself. A part nobody read, or a reader whose file list leaves out source files, is not reviewed: read the missing files before answering.
+Split the product into its parts (each package, service or top-level module), then have each part read in full: every source file, not a sample. A product small enough to read whole in one pass you read yourself. For a larger one, where you can start subagents, give each part its own reader with the same brief (the three lists below, for its part only, each claim with its file and line, and the list of files it read), and run them in parallel. Where you cannot, read the parts one at a time yourself. A part nobody read, or a reader whose file list leaves out source files, is not reviewed: read the missing files before answering.
 
 ## Survey before judging
 
