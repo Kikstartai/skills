@@ -38,6 +38,8 @@ Investigate before drafting: read the files, run the greps, and name the real he
 
 A brief that touches UI also requires: every sentence carrying a count agrees with it in the singular and plural; nothing is clipped or overlapping at the default width and phone width; every new control is reachable and read correctly by keyboard and screen reader.
 
+A design never accepts a regression the user would see or feel: a flicker, a layout shift, lost state, a slower path. A design that has one is still open. Find the design that avoids it before confirming, and never present it as a cost to accept.
+
 Recommend a pilot slice for a feature with more than a few requirements, or for large or mechanical work; recommend none for small work. For a feature, the slice is one journey working end to end through every layer; for large or mechanical work, one site done fully. Pick the slice most likely to go wrong, not the easiest, so its passing means something. The pilot runs unattended and stops so the user can check the session is on the right track before the long build.
 
 If the repo sets a target scale, Design — decided states the design's cost at that scale for everything that grows with load. Spend the effort on Current state and Design — decided: they are what stop the session rebuilding what exists or redesigning what is settled.
