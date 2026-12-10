@@ -11,6 +11,8 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | Kind | Name | What it does |
 | --- | --- | --- |
 | Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, stops it after an optional pilot slice for you to check, then runs a short acceptance check (main journeys once at phone width, 30-minute stop) and lands the accepted work on the default branch, locally. |
+| Skill | `handoff-project` | The same handoff run as a thread in a Claude Project on this machine: writes and confirms the brief, asks the project to start a local thread running `deliver-project`, then accepts and lands the work. The project starts, tracks and resumes the threads. |
+| Skill | `deliver-project` | `deliver` for a local project thread: carries the thread rules (setup, stops, commits, merging) itself, takes the pilot answer in its thread, and relies on the project to resume it instead of a keep-alive loop. |
 | Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief to committed, proven work with no questions: an optional pilot slice that stops for your check, then builds, then verifies once within 60 minutes (code review, security review when it applies, simplify, tests, journeys by hand at phone width), re-running only a failed step for at most three rounds. |
 | Skill | `wrapup` | Reviews a session's committed work once when you run it yourself: code review, security review when it applies, simplify, then lint, typecheck, unit tests and the build, and commit. |
