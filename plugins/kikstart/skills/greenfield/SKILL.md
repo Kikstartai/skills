@@ -41,7 +41,7 @@ Then merge the parts' lists, and look across them: a decision two parts both mak
 
 Judge every line of these lists. An item missed because it was never looked at is a failed answer.
 
-Then look across the problems for a shared cause. When several share one (the same kind of decision made apart in several parts, the same work done in the wrong part), the item is that cause, and the fix is the one structural change that removes them all; name the problems it removes in the problem sentence. Never list a shared cause's symptoms as separate items.
+Then look across the problems for a shared cause. When several share one (the same kind of decision made apart in several parts, the same work done in the wrong part), the item is that cause, and the fix is the one structural change that removes them all; name the cause in the problem sentence, with at most two of its symptoms. Never list a shared cause's symptoms as separate items.
 
 ## How to judge
 
@@ -69,12 +69,15 @@ Once an architecture is sound, the usual answer is: "Nothing worth changing: the
 
 Each item is exactly this, and nothing else:
 
-1. **Problem (score):** one or two plain sentences: what the architecture gets wrong today, and who it hurts.
+1. **Problem (score):** at most 30 words: what the architecture gets wrong today, and who it hurts.
 
-   **Fix:** one or two plain sentences: what the parts, boundaries or data flow become, the standard it follows and where that is documented.
+   **Fix:** at most 30 words: what the parts, boundaries or data flow become, and the name of the standard it follows. Nothing about how to get there.
 
+   **Implementation:** at most 40 words: what gets built, what moves where and what gets deleted, in order.
+
+- The word limits are hard limits. Cut detail to meet them; never pack it into longer sentences.
 - Plain words a newcomer understands. No code names, file paths or coined terms.
 - One problem per item; two concerns are two items.
 - Highest score first.
 
-Nothing else: no heading, no preamble, no scale line, no migration plan, no effort estimate, no closing offer to implement it.
+Nothing else: no heading, no preamble, no scale line, no effort estimate, no closing offer to implement it. The migration lives in each item's Implementation and nowhere else.
