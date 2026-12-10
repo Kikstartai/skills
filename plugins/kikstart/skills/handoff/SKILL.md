@@ -15,6 +15,8 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQu
 
 `handoff` builds nothing itself. The session it starts does all building and verifying through `deliver`; `handoff` writes the brief, accepts the result and lands it.
 
+Every message that ends a turn starts with the phase the work is in, so the user can tell at a glance: the session's phase as `deliver` names it (Pilot, Build, Verify or Waiting), or this skill's own (Brief, Accept or Land), as in "Pilot: done, waiting for your check." When relaying the session's report, keep its status line as the first line, word for word.
+
 If `$ARGUMENTS` is empty and the conversation names no work, ask what to hand off. If `mcp__ccd_session__start_session` is not available, say that `handoff` needs the Claude desktop app's sessions and offer to print the brief for the user to paste into a fresh worktree session.
 
 ## 1. Write the brief

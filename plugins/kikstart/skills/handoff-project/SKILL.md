@@ -15,6 +15,8 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQu
 
 `handoff-project` builds nothing itself. The thread the project starts does all building and verifying through `deliver-project`.
 
+Every message that ends a turn starts with the phase the work is in, so the user can tell at a glance: the deliver thread's phase as `deliver-project` names it (Pilot, Build, Verify or Waiting), or this skill's own (Brief, Accept or Land), as in "Accept: 3 of 4 journeys passed." When relaying the deliver thread's report, keep its status line as the first line, word for word.
+
 If `$ARGUMENTS` is empty and the conversation names no work, ask what to hand off.
 
 ## 1. Write the brief
