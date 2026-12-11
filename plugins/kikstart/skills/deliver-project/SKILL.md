@@ -103,3 +103,5 @@ The project passes the report to the `handoff-project` thread, which accepts the
 - **Old bugs** — each with its file, or "nothing".
 - **Changed** — one line per commit subject, then the size: lines added and removed for source, tests, docs and refactors.
 - **Blocked on me** — or "nothing".
+
+Used alone, not as the work of a `handoff-project` thread, the run then ends the way `handoff-project` does: once the report is out and nothing is blocked, walk the user through this run's range as `handoff-project`'s **6. Review** says (`../handoff-project/SKILL.md`), one area per turn, under the phase name Review. In a thread `handoff-project` asked for, leave it to `handoff-project`, which reviews after landing.

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Hand a major piece of work to an unattended session in its own git worktree, then take it back finished. Writes a brief the session can work from alone, confirms it with the user (unless --go), starts the session to run `deliver`, stops it after an optional pilot slice for the user to check, runs a short acceptance check when it reports, and lands the accepted work on the default branch. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "hand this off to a worktree", "/handoff <thing>" — or when a task is too large to do in this session. Also use when splitting work across dependent sessions.
+description: Hand a major piece of work to an unattended session in its own git worktree, then take it back finished. Writes a brief the session can work from alone, confirms it with the user (unless --go), starts the session to run `deliver`, stops it after an optional pilot slice for the user to check, runs a short acceptance check when it reports, lands the accepted work on the default branch, then walks the user through the change one area at a time. Use when the user wants work delivered with minimal interaction — "spawn a chip for this", "run this autonomously", "loop until it's done", "hand this off to a worktree", "/handoff <thing>" — or when a task is too large to do in this session. Also use when splitting work across dependent sessions.
 argument-hint: "<the work, e.g. add the inventory ledger tables and module> [--go]"
 allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQuestion, ScheduleWakeup, mcp__ccd_session__start_session
 ---
@@ -15,7 +15,7 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Skill, Bash, PowerShell, AskUserQu
 
 `handoff` builds nothing itself. The session it starts does all building and verifying through `deliver`; `handoff` writes the brief, accepts the result and lands it.
 
-Every message that ends a turn starts with the phase the work is in, so the user can tell at a glance: the session's phase as `deliver` names it (Pilot, Build, Verify or Waiting), or this skill's own (Brief, Accept or Land), as in "Pilot: done, waiting for your check." When relaying the session's report, keep its status line as the first line, word for word.
+Every message that ends a turn starts with the phase the work is in, so the user can tell at a glance: the session's phase as `deliver` names it (Pilot, Build, Verify or Waiting), or this skill's own (Brief, Accept, Land or Review), as in "Pilot: done, waiting for your check." When relaying the session's report, keep its status line as the first line, word for word.
 
 If `$ARGUMENTS` is empty and the conversation names no work, ask what to hand off. If `mcp__ccd_session__start_session` is not available, say that `handoff` needs the Claude desktop app's sessions and offer to print the brief for the user to paste into a fresh worktree session.
 
@@ -103,4 +103,34 @@ Once the work is accepted, land it on the default branch in the main checkout, l
 2. Fast-forward the default branch in the main checkout to the work's branch.
 3. If git refuses because uncommitted files there would be overwritten, those changes belong to someone else: leave them, check again every 5 minutes with `ScheduleWakeup`, and land once they clear.
 
-A repo whose CLAUDE.md or AGENTS.md describes landing differently is followed instead. Report the landed commit.
+A repo whose CLAUDE.md or AGENTS.md describes landing differently is followed instead. Report the landed commit, then start the Review.
+
+## 7. Review
+
+Walk the user through what changed one area at a time, so they can question the design area by area instead of reading one long report.
+
+Pick the areas from the change, usually four to seven, ordered from the contract outward: the interface between layers first (types, function signatures), then each implementation that uses it (server wiring, client wiring, routes), then the supporting parts (stores, tests).
+
+One area per turn; never present several at once. Each area's message, in plain words, no tables, about 6 to 12 lines:
+
+1. A bold title, "Nth area: <name>", and one sentence on what this part is and whose side of the boundary it sits on (library or application).
+2. Three to seven bullets, each naming one part with a link to the exact file and line (`[name](path:line)`) and one plain clause on what it does. No code blocks unless asked.
+3. The transport of each read in the area (a server render or a GET route) and of each write.
+4. One line comparing it with the reference implementation the user named, if any.
+5. If a decision still open in the conversation will change this area, one line on how it lands here.
+
+Check every fact against the code before stating it; one you can't check, say so. Never close with "shall I go on?": the user says "next" when ready. When the user questions an area, stay on it until it is settled: answer, recommend, and record any agreed change in a running list. Move on only on "next".
+
+When the areas are done, or the user asks to build, recap the agreed changes as a numbered list and offer to hand them off as one brief.
+
+An example area, from a filter-grid review:
+
+> **Third area: client grids.** The grid components that show the filtered rows in the browser; application side, consuming the library's filter hook.
+>
+> - [OrdersGrid](apps/web/app/orders/orders-grid.tsx:14) renders the orders table from the hook's rows and columns.
+> - [useOrdersFilter](apps/web/app/orders/use-orders-filter.ts:8) binds the library's `useFilteredData` to the orders columns; first rows come from the page's server render.
+> - [FilterBar](apps/web/components/filter-bar.tsx:22) keeps the filter in the URL, so each change re-reads through the GET route `/api/orders`.
+> - [ProductsGrid](apps/web/app/products/products-grid.tsx:11) does the same for products and shares FilterBar.
+>
+> Matches Kikstart's useFilteredData, except the filter lives in the URL rather than component state.
+> Pending: if paging moves to the server, both grids drop their local slicing.
