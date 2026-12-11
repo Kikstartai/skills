@@ -68,6 +68,7 @@ When the project sends the deliver thread's report here, treat its claims as lea
 
 - Check each claim in the code, including that the branch was cut from the expected base.
 - Drive the main journeys once each on a phone-sized screen, following the repo's verify note. One attempt per journey: a failure is recorded, not debugged. Re-run no test suites; `deliver-project` ran them.
+- Compare each **Decided** item with the brief: one that changes the brief's goal or scope is an open decision, however sound the work.
 - If the app can't be driven at all, stop and report that instead of retrying.
 - At 30 minutes, stop and report which journeys passed, which failed and which weren't reached.
 
@@ -81,9 +82,9 @@ Report how long acceptance took, and never pass a "things I saw" list to the use
 
 ## 5. Land
 
-Once the work is accepted, land it on the default branch in the main checkout, locally and never pushed, without asking:
+Once the work is accepted, land it on the default branch in the main checkout, locally and never pushed, without asking, unless the change touches authentication, authorization or access rules, secrets, untrusted input or money: there the risk is in the change itself, so give the user the branch and the diff and land on their yes.
 
-1. If the default branch moved since the deliver thread merged it in, merge it into the work's branch and run lint, typecheck, unit tests and the build once. A failure goes back to the deliver thread as one fix round, the same as a behaviour change.
+1. If the default branch moved since the deliver thread merged it in, merge it into the work's branch and run lint, typecheck, unit tests and the build once. A failure the default branch has on its own isn't this work's to fix: check the default branch again every 5 minutes with `ScheduleWakeup` and carry on once it passes. Any other failure goes back to the deliver thread as one fix round, the same as a behaviour change.
 2. Fast-forward the default branch in the main checkout to the work's branch.
 3. If git refuses because uncommitted files there would be overwritten, those changes belong to someone else: leave them, check again every 5 minutes with `ScheduleWakeup`, and land once they clear.
 

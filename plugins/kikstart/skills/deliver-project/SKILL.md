@@ -56,7 +56,7 @@ Verification runs from the start of the code review to the last journey by hand,
 
 Run these once, in this order, because the reviews change code:
 
-1. **Code review**, in a subagent: have it run the `code-review` skill over this run's range and also weigh the size against the brief: code the brief doesn't need, caches or memoising with no measurement behind them, and types, helpers or components used once. It changes no file and returns findings with file and line.
+1. **Code review**, in a subagent: have it run the `code-review` skill over this run's range and also weigh the size against the brief: code the brief doesn't need, caches or memoising with no measurement behind them, and types, helpers or components used once. It changes no file and returns findings with file and line. It reports a repeated problem once, as the pattern with its sites, and reports no nits.
 2. **Security review**, in a subagent running the `security-review` skill over the range, changing no file, only when the change touches authentication, authorization or access rules, secrets, untrusted input or money. Otherwise record that it was skipped and why.
 3. **Simplify**, here, last of the reviews, because it rewrites code. Drop any rewrite that adds net source lines unless it fixes a real defect.
 4. **Tests.** Every time: lint, typecheck, unit tests, the build, and the brief's journey specs. When the change reaches their area: each of the repo's other suites (database tests, the full e2e suite and so on), chosen by the paths the change touched. Each runs once; a suite skipped needs a one-line reason tied to the diff.
@@ -68,6 +68,7 @@ The reviews run in subagents for two reasons: the session that wrote the code de
 
 - **A code failure:** fix it, then re-run only the failed step; the fix gets a code review of its own diff only, never the whole chain again. Each failing step gets at most three rounds; after the third, it goes under **Blocked on me** with the evidence.
 - **An environment failure** (a busy port, out of memory, a rate limit, a service down): fix the environment and retry once. It doesn't count as a round. If it fails again, it goes under **Blocked on me** as an environment problem.
+- **A failure the default branch has too** (the same step fails on the default branch alone): not this run's to fix, so never fix it here. Check the default branch again every 5 minutes with `ScheduleWakeup` and re-run the step once it passes. It doesn't count as a round, and the wait doesn't count toward the 60 minutes.
 - **A flaky test** (fails, then passes on its one unchanged rerun): record it under Test health. Never retry it again or work around it.
 
 Rework sent after the report is a fix of the same kind: the specific failure, fixed and re-checked narrowly.

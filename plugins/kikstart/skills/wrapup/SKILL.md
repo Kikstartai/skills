@@ -18,7 +18,7 @@ Read the repo's CLAUDE.md or AGENTS.md first for its test commands and commit ru
 
 ## Review, in this order
 
-1. **Code review.** In a subagent, because the session that wrote the code defends it. Have it run the `code-review` skill over `<range>` and also weigh the size against what the change was for (the commit messages): code the change doesn't need, caches or memoising with no measurement behind them, and types, helpers or components used once. It changes no file and returns findings with file and line.
+1. **Code review.** In a subagent, because the session that wrote the code defends it. Have it run the `code-review` skill over `<range>` and also weigh the size against what the change was for (the commit messages): code the change doesn't need, caches or memoising with no measurement behind them, and types, helpers or components used once. It changes no file and returns findings with file and line. It reports a repeated problem once, as the pattern with its sites, and reports no nits.
 2. **Security review.** Only when the range touches authentication, authorization or access rules, secrets, untrusted input, or money; otherwise say it was skipped and why. In a subagent running the `security-review` skill over `<range>`, changing no file.
 3. **Simplify.** Here, last, because it rewrites code and would invalidate what the reviews read. Drop any rewrite that adds net source lines unless it fixes a real defect.
 
