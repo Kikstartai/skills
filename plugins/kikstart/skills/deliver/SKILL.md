@@ -95,4 +95,4 @@ The status line, then these headings and nothing else:
 - **Changed** — one line per commit subject, then the size: lines added and removed for source, tests, docs and refactors.
 - **Blocked on me** — or "nothing".
 
-Used alone, not as the work of a handoff session, the run then ends the way `handoff` does: once the report is out and nothing is blocked, walk the user through this run's range as `handoff`'s **7. Review** says (`../handoff/SKILL.md`), one area per turn, under the phase name Review. In a handoff session, leave it to `handoff`, which reviews after landing.
+Used alone, not as the work of a handoff session, the run then ends the way `handoff` does: once the report is out and nothing is blocked, walk the user through this run's range as [review.md](../handoff/review.md) says, one area per turn, under the phase name Review. In a handoff session, leave it to `handoff`, which reviews after landing.
