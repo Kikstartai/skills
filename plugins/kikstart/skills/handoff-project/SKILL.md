@@ -67,7 +67,7 @@ The pilot check happens in the deliver thread: the user answers it there.
 When the project sends the deliver thread's report here, treat its claims as leads. Read the clock first; the acceptance check has a hard stop at 30 minutes.
 
 - Check each claim in the code, including that the branch was cut from the expected base.
-- Drive the main journeys once each on a phone-sized screen, following the repo's verify note. One attempt per journey: a failure is recorded, not debugged. Re-run no test suites; `deliver-project` ran them.
+- Drive the main journeys once each on a phone-sized screen, following the repo's verify note. One attempt per journey: a failure is recorded, not debugged. Re-run no test suites; `deliver-project` ran them. Drive them on the deliver thread's own dev server in its worktree, never on one started in the main checkout, where the worktrees of other running threads sit inside its watch root and reload it on every edit.
 - Compare each **Decided** item with the brief: one that changes the brief's goal or scope is an open decision, however sound the work.
 - If the app can't be driven at all, stop and report that instead of retrying.
 - At 30 minutes, stop and report which journeys passed, which failed and which weren't reached.
