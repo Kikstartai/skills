@@ -4,7 +4,9 @@ Walk the user through what changed one area at a time, so they can question the 
 
 Pick the areas from the change, usually four to seven, ordered from the contract outward: the interface between layers first (types, function signatures), then each implementation that uses it (server wiring, client wiring, routes), then the supporting parts (stores, tests).
 
-One area per turn; never present several at once. Each area's message, in plain words, no tables, about 6 to 12 lines:
+Open with the map: every area as a numbered list, one line each, in that order, so the user sees the whole review before it starts. Then present area 1 in full, in the same message.
+
+After that, one area per turn; never present several at once. On "next", present the following area on the list. An area the user drops comes off the list and is never presented. Each area's message, in plain words, no tables, about 6 to 12 lines:
 
 1. A bold title, "Nth area: <name>", and one sentence on what this part is and whose side of the boundary it sits on (library or application).
 2. Three to seven bullets, each naming one part with a link to the exact file and line (`[name](path:line)`) and one plain clause on what it does. No code blocks unless asked.
@@ -16,7 +18,15 @@ Check every fact against the code before stating it; one you can't check, say so
 
 When the areas are done, or the user asks to build, recap the agreed changes as a numbered list and offer to hand them off as one brief.
 
-An example area, from a filter-grid review:
+An example map, from a filter-grid review:
+
+> 1. **Filter contract**: the library's filter types and the `useFilteredData` signature.
+> 2. **Server reads**: the page's server render and the GET route `/api/orders`.
+> 3. **Client grids**: the orders and products grids that show the filtered rows.
+> 4. **URL state**: the filter bar that keeps the filter in the query string.
+> 5. **Tests**: the hook's unit tests and the grid journey.
+
+An example area, from the same review:
 
 > **Third area: client grids.** The grid components that show the filtered rows in the browser; application side, consuming the library's filter hook.
 >
