@@ -10,7 +10,7 @@ argument-hint: "<the brief, or a path naming one>"
 
 **Why it works this way:** the brief has already settled the design and the user isn't there to answer questions, so ordinary judgment calls, design choices included, are yours; report each under **Decided**. Verification runs once, on finished work, because testing between edits repeats work on code that is still changing, and a failure re-runs only the step that failed, because re-running everything after each fix is where unattended runs lose their hours.
 
-**Done when:** every requirement has its evidence, every journey passes as a spec and by hand, the build is green and the work is committed. Otherwise, what is left is listed under **Blocked on me** or **Unverified**.
+**Done when:** every requirement has its evidence, every journey passes as a spec and by hand, the build is green, the work is committed, and nothing closable in development is left. Only what needs production, a purchase or the user's hand is listed, under **Blocked on me**.
 
 It runs in two phases, after an optional pilot, then the report:
 
@@ -75,7 +75,7 @@ Rework sent after the report is a fix of the same kind: the specific failure, fi
 
 ## Findings
 
-A real defect in this run's work is fixed. An older bug in the lines this run touched is fixed too. Any other older bug or security issue you notice is listed under **Old bugs** with its file, not fixed. A choice between designs the brief can't settle is yours: pick the one the repo's rules favour and report it under **Decided**.
+A real defect in this run's work is fixed. An older bug in the lines this run touched is fixed too. Any other older bug or security issue you notice is fixed as well, in its own commit, verified, and reported under **Old bugs**. A gap that needs a new feature is not a reason to stop or to list it: check its open points in development and put one design under **Blocked on me** for approval, never a choice between options. A choice between designs the brief can't settle is yours: pick the one the repo's rules favour and report it under **Decided**.
 
 ## Commit rules
 
@@ -98,9 +98,9 @@ The project passes the report to the `handoff-project` thread, which accepts the
 - **Journeys** — each journey → its spec and the result of driving it by hand.
 - **Evidence** — each requirement → the test or check that proves it.
 - **Test health** — suites run with their times, suites skipped with their reasons, flaky tests with their files.
-- **Unverified** — each requirement not proven, with what was tried, or "nothing".
+- **Unverified** — each requirement that only production or the user can prove, with why, or "nothing".
 - **Decided** — each call the brief left open and what you chose, or "nothing".
-- **Old bugs** — each with its file, or "nothing".
+- **Old bugs** — each fixed, with its commit, or "nothing". There is no follow-ups or not-fixed list.
 - **Changed** — one line per commit subject, then the size: lines added and removed for source, tests, docs and refactors.
 - **Blocked on me** — or "nothing".
 

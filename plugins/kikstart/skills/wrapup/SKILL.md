@@ -10,7 +10,7 @@ argument-hint: "[optional rev range, e.g. HEAD~4..HEAD]"
 
 **Why it works this way:** reviewing finished work once costs less and sees more than reviewing as code is written. One reviewer covers bugs and size, because stacked reviewers repeat each other. The security review runs only when the change touches security, because on other changes it mostly reports old issues outside the change.
 
-**Done when:** every finding is fixed, dropped with a one-line reason, or listed, the tests pass, and the fixes are committed.
+**Done when:** every finding is fixed or dropped with a one-line reason, the tests pass, the fixes are committed, and nothing closable in development is left.
 
 **Scope:** `$ARGUMENTS` if given, a rev range or base ref; otherwise the commits this session made on the current branch, derived from the transcript as `<first commit this session>^..HEAD`. If no commit was made, say so and stop. Review `git diff <range>` and `git log <range>`, never the uncommitted tree: uncommitted files may belong to another session.
 
@@ -24,7 +24,7 @@ Read the repo's CLAUDE.md or AGENTS.md first for its test commands and commit ru
 
 Run the review skills in subagents, never through the Skill tool here: each arrives ending "reply with only the report", which would end this turn.
 
-Act on every finding that is a real defect or a real simplification. An older bug in the lines the range touched is fixed; any other older bug is listed, not fixed. When two findings pull opposite ways, find the fix that satisfies both. A finding whose fix is a design decision goes to the user; finish everything else meanwhile.
+Act on every finding that is a real defect or a real simplification. An older bug a review finds is fixed too, in its own commit. When two findings pull opposite ways, find the fix that satisfies both. A finding whose fix is a design decision goes to the user as one checked design, never a choice between options; finish everything else meanwhile.
 
 ## Then
 
@@ -32,4 +32,4 @@ Run lint, typecheck, unit tests and the build once over the result. Commit: new 
 
 ## Report
 
-Per stage, what changed and its commit subject, or why it was skipped; the test results; the older bugs listed; then **Blocked on me**, or "nothing".
+Per stage, what changed and its commit subject, or why it was skipped; the test results; the older bugs fixed, with their commits; then **Blocked on me** (only what needs production, a purchase or the user's hand), or "nothing". There is no follow-ups or not-fixed list.
