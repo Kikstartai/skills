@@ -1,6 +1,6 @@
 # skills
 
-Generic agent workflow skills and one agent, packaged as a Claude Code plugin marketplace. The skills use the standard `SKILL.md` format, so Codex, Cursor, opencode and the other agents the `skills` CLI supports can install them too.
+Generic agent workflow skills, packaged as a Claude Code plugin marketplace. The skills use the standard `SKILL.md` format, so Codex, Cursor, opencode and the other agents the `skills` CLI supports can install them too.
 
 Every skill is repo-neutral. Where a skill needs project facts (build commands, dev servers, test accounts, doc style), it reads the repo's `CLAUDE.md` or `AGENTS.md` and the docs they point to. `review-arch` also reads an optional `docs/ARCH-REVIEW.md` for the repo's conventions, checks, verification notes and ledger location.
 
@@ -24,7 +24,6 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | Skill | `gist` | Three-part summary: today, what changes, what you'd notice. |
 | Skill | `greenfield` | Recommends a design as if nothing were built yet. |
 | Skill | `system-design` | Designs a system from a one-line prompt and renders it as one HTML architecture page. |
-| Agent | `comment-sicko` | Deletes comments that don't earn their place and flags the code they excuse; never edits code. |
 
 `deliver`, `wrapup` and `spawn` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `handoff` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
 
@@ -79,7 +78,7 @@ For Codex, Cursor, opencode and other agents:
 npx skills add Kikstartai/skills
 ```
 
-Pick skills with `--skill`, for example `npx skills add Kikstartai/skills --skill gist --skill greenfield`. List them with `npx skills add Kikstartai/skills --list`. The CLI finds the skills through `skills.sh.json`. The `comment-sicko` agent is Claude Code only.
+Pick skills with `--skill`, for example `npx skills add Kikstartai/skills --skill gist --skill greenfield`. List them with `npx skills add Kikstartai/skills --list`. The CLI finds the skills through `skills.sh.json`.
 
 ## Layout
 
@@ -89,7 +88,6 @@ plugins/
   kikstart/
     .claude-plugin/plugin.json
     skills/<name>/SKILL.md
-    agents/comment-sicko.md
 skills.sh.json
 ```
 
