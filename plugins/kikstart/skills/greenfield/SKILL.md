@@ -21,7 +21,7 @@ An item is about one of these, and nothing else:
 
 The test is the cause. Two parts that can give different answers because each makes the same decision on its own is architecture: the decision belongs in one place. Work done in the wrong part (the browser doing what the database should) is data flow, so architecture too. One part getting its own decision wrong is a bug.
 
-Out of scope, however real: bugs, wrong results in one feature, stale docs, missing features, naming, tidiness and test gaps. Those belong to a code review (`review-arch`, `code-review`). Leave them out entirely; do not list them under another heading.
+Out of scope, however real: bugs, wrong results in one feature, stale docs, missing features, naming, tidiness and test gaps. Those belong to a code review (`code-review`). Leave them out entirely; do not list them under another heading.
 
 ## What is reviewed
 

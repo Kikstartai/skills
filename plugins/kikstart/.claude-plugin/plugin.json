@@ -1,10 +1,10 @@
 {
   "name": "kikstart",
-  "version": "0.1.56",
-  "description": "Workflow skills (handoff, deliver, wrapup, architecture and doc reviews, design) for any repo.",
+  "version": "0.1.57",
+  "description": "Workflow skills (handoff, deliver, wrapup, build, gist, greenfield) for any repo.",
   "author": { "name": "Kikstartai", "url": "https://github.com/Kikstartai" },
   "homepage": "https://github.com/Kikstartai/skills",
   "repository": "https://github.com/Kikstartai/skills",
   "license": "MIT",
-  "keywords": ["workflow", "review", "architecture", "worktree", "system-design"]
+  "keywords": ["workflow", "review", "architecture", "worktree"]
 }

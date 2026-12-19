@@ -2,7 +2,7 @@
 
 Generic agent workflow skills, packaged as a Claude Code plugin marketplace. The skills use the standard `SKILL.md` format, so Codex, Cursor, opencode and the other agents the `skills` CLI supports can install them too.
 
-Every skill is repo-neutral. Where a skill needs project facts (build commands, dev servers, test accounts, doc style), it reads the repo's `CLAUDE.md` or `AGENTS.md` and the docs they point to. `review-arch` also reads an optional `docs/ARCH-REVIEW.md` for the repo's conventions, checks, verification notes and ledger location.
+Every skill is repo-neutral. Where a skill needs project facts (build commands, dev servers, test accounts, doc style), it reads the repo's `CLAUDE.md` or `AGENTS.md` and the docs they point to.
 
 ## Plugin
 
@@ -13,28 +13,13 @@ Every skill is repo-neutral. Where a skill needs project facts (build commands, 
 | Skill | `handoff` | Hands a piece of work to an unattended worktree session and takes it back finished: writes a brief with the journeys that prove it, confirms it with you (`--go` skips that), starts the session to run `deliver`, stops it after an optional pilot slice for you to check, then runs a short acceptance check (main journeys once at phone width, 30-minute stop) lands the accepted work on the default branch, locally, then walks you through the change one area at a time. |
 | Skill | `handoff-project` | The same handoff run as a thread in a Claude Project on this machine: writes and confirms the brief, asks the project to start a local thread running `deliver-project`, then accepts and lands the work and walks you through it one area at a time. The project starts, tracks and resumes the threads. |
 | Skill | `deliver-project` | `deliver` for a local project thread: carries the thread rules (setup, stops, commits, merging) itself, takes the pilot answer in its thread, and relies on the project to resume it instead of a keep-alive loop. |
-| Skill | `spawn` | Writes a self-contained prompt that continues the current session in a fresh one. |
 | Skill | `deliver` | Takes a brief to committed, proven work with no questions: an optional pilot slice that stops for your check, then builds, then verifies once within 60 minutes (code review, security review when it applies, simplify, tests, journeys by hand at phone width), re-running only a failed step for at most three rounds. |
 | Skill | `wrapup` | Reviews a session's committed work once when you run it yourself: code review, security review when it applies, simplify, then lint, typecheck, unit tests and the build, and commit. |
-| Skill | `property-tests` | Reads a source file and writes the fast-check property tests it deserves, then acts on every counterexample. |
 | Skill | `build` | Runs the monorepo build from the root and triages failures without changing code. |
-| Skill | `review-arch` | Reviews a folder's architecture against the repo's own rules, then implements the findings in a self-paced loop, one commit each, keeping a ledger. |
-| Skill | `review-doc` | Checks one doc against the code it describes and rewrites it shorter and current, in one commit. |
-| Skill | `walkthrough` | Walks through how a feature works, one step at a time; `--diff` also compares the old code with the new. |
 | Skill | `gist` | Three-part summary: today, what changes, what you'd notice. |
 | Skill | `greenfield` | Recommends a design as if nothing were built yet. |
-| Skill | `system-design` | Designs a system from a one-line prompt and renders it as one HTML architecture page. |
 
-`deliver`, `wrapup` and `spawn` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `handoff` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
-
-### Next.js repos
-
-For Next.js repos, also install Vercel's `nextjs@nextjs` plugin. `review-arch` verifies runtime changes with its `nextjs:next-dev-loop` skill when it is installed:
-
-```bash
-claude plugin marketplace add vercel/next.js
-claude plugin install nextjs@nextjs
-```
+`deliver` and `wrapup` use Claude Code features (`loop`, `code-review`, `security-review`, `simplify`, `verify`). In other agents they still work as written procedures. `handoff` spawns through the Claude desktop app's sessions; without them it stops and offers to print the brief for you to paste.
 
 ## Install in Claude Code
 
