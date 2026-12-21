@@ -46,7 +46,7 @@ Releasing a change:
 1. Bump `version` in `plugins/kikstart/.claude-plugin/plugin.json` and the matching `version` in `.claude-plugin/marketplace.json`. Installs are pinned to the version, so a push without a bump reaches nobody.
 2. Run `claude plugin validate . --strict`, commit and push to `main`.
 
-Picking it up, then restart Claude Code:
+Picking it up needs the `claude` command-line tool. Run these, then restart Claude Code. If the plugin is installed for one project, run them in that project's folder and add `--scope project` to the second.
 
 ```bash
 claude plugin marketplace update kikstart
