@@ -13,7 +13,7 @@ After that, one area per turn; never present several at once. On "next", present
 1. A bold title, "Nth area: <name>", and one sentence on what this part is and whose side of the boundary it sits on (library or application).
 2. One to three design choices worth the user's judgement, as a numbered list: what was chosen, what it costs, and whether you would keep it and why. If the area has none, say so in one line; never invent one.
 3. Up to five bullets, only the parts needed to follow those choices, each with a link to the exact file and line (`[name](path:line)`) and one plain clause on what it does. No code blocks unless asked.
-4. Only if the area has reads or writes: the transport of each read (a server render or a GET route) and of each write.
+4. Only if the area has reads or writes: the transport of each read (such as a server render, a GET route or a direct call from the browser) and of each write.
 5. One line comparing it with the reference implementation the user named, if any.
 6. If a decision still open in the conversation will change this area, one line on how it lands here.
 

@@ -28,7 +28,7 @@ Investigate before drafting: read the files, run the greps, and name the real he
 | **Goal** | One paragraph: what exists at the end that doesn't now. |
 | **Read first** | The skills and docs the work touches, chosen by scope, not habit. |
 | **Current state** | What exists today, with file paths, told as "verify, don't trust", including what to reuse so the session doesn't build a second one. |
-| **Design — decided** | Each decision with the constraint that forced it, the standard practice it follows (or the written reason it departs), and the transport of every read: a server render or a GET route, never a server action. Ends with "implement it; do not redesign". |
+| **Design — decided** | Each decision with the constraint that forced it, the standard practice it follows (or the written reason it departs), and the transport of every read, as the repo's data-access rules allow, never a server action. Ends with "implement it; do not redesign". |
 | **Definition of done** | Numbered requirements, each paired with the test or in-app check that proves it. |
 | **Journeys** | Three to six click-by-click scripts, each with its expected result. Written here, not by the session that writes the code, so the code's author doesn't decide what "working" means. `deliver` turns each into an e2e spec. |
 | **Non-goals** | Adjacent work another session owns. A non-goal names work, never a quality bar. |
@@ -99,7 +99,7 @@ Report how long acceptance took, and never pass a "things I saw" list to the use
 
 Once the work is accepted, land it on the default branch in the main checkout, locally and never pushed, without asking, unless the change touches authentication, authorization or access rules, secrets, untrusted input or money: there the risk is in the change itself, so give the user the branch and the diff and land on their yes.
 
-1. If the default branch moved since the session merged it in, merge it into the work's branch and run lint, typecheck, unit tests and the build once. A failure the default branch has on its own isn't this work's to fix: check the default branch again every 5 minutes with `ScheduleWakeup` and carry on once it passes. Any other failure goes back to the session as one fix round, the same as a behaviour change.
+1. If the default branch moved since the session merged it in, merge it into the work's branch and run lint, typecheck, unit tests and the build once, skipping any step the repo's build script already runs. A failure the default branch has on its own isn't this work's to fix: check the default branch again every 5 minutes with `ScheduleWakeup` and carry on once it passes. Any other failure goes back to the session as one fix round, the same as a behaviour change.
 2. Fast-forward the default branch in the main checkout to the work's branch.
 3. If git refuses because uncommitted files there would be overwritten, those changes belong to someone else: leave them, check again every 5 minutes with `ScheduleWakeup`, and land once they clear.
 

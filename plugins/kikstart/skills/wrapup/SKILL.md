@@ -28,7 +28,7 @@ Act on every finding that is a real defect or a real simplification. An older bu
 
 ## Then
 
-Run lint, typecheck, unit tests and the build once over the result. Commit: new commits on the current branch, single-line subjects, `git commit -m "…" -- <explicit paths>` listing only files this review changed, split by concern. Format only touched files. Never amend, rebase, `--no-verify` or push.
+Run lint, typecheck, unit tests and the build once over the result, skipping any step the repo's build script already runs. Commit: new commits on the current branch, single-line subjects, `git commit -m "…" -- <explicit paths>` listing only files this review changed, split by concern. Format only touched files. Never amend, rebase, `--no-verify` or push.
 
 ## Report
 

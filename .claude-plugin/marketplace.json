@@ -6,14 +6,14 @@
   },
   "description": "Generic agent workflow skills, in one plugin for every repo.",
   "metadata": {
-    "version": "0.1.58"
+    "version": "0.1.59"
   },
   "plugins": [
     {
       "name": "kikstart",
       "source": "./plugins/kikstart",
       "description": "Workflow skills (handoff, handoff-project, deliver, deliver-project, wrapup, build, gist, greenfield).",
-      "version": "0.1.58",
+      "version": "0.1.59",
       "category": "productivity",
       "tags": [
         "workflow",
