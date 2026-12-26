@@ -48,6 +48,13 @@ Verification runs from the start of the code review to the last journey by hand,
 Run these once, in this order, because the reviews change code:
 
 1. **Code review**, in a subagent: have it run the `code-review` skill over this run's range and also weigh the size against the brief: code the brief doesn't need, caches or memoising with no measurement behind them, and types, helpers or components used once. It changes no file and returns findings with file and line. It reports a repeated problem once, as the pattern with its sites, and reports no nits.
+
+   **A big change is split**, because one reviewer misses bugs in a big change. Count the range's changed lines, added plus removed, without generated files. Above 1,500:
+
+   - Divide the changed files by area (database, server, screens and so on) into parts of at most 1,500 changed lines, splitting a single larger file by line range. Tests go with the code they cover.
+   - Start one reviewer per part, side by side, each as above but over its part only. It reads every changed line of its part, opens other files where it needs them, and returns the files it read with its findings.
+   - Start one more reviewer for where the parts meet: what one part calls, stores or assumes about another. It gets the list of parts and the brief, not the findings.
+   - Check the lists of files read against the range. A changed file on no list is reviewed before the step passes.
 2. **Security review**, in a subagent running the `security-review` skill over the range, changing no file, only when the change touches authentication, authorization or access rules, secrets, untrusted input or money. Otherwise record that it was skipped and why.
 3. **Simplify**, here, last of the reviews, because it rewrites code. Drop any rewrite that adds net source lines unless it fixes a real defect.
 4. **Tests.** Every time: lint, typecheck, unit tests, the build, and the brief's journey specs. When the change reaches their area: each of the repo's other suites (database tests, the full e2e suite and so on), chosen by the paths the change touched. Skip any step the repo's build script already runs. Each runs once; a suite skipped needs a one-line reason tied to the diff.
